@@ -15,7 +15,7 @@ Office-first: absolute mouse, no pointer trap, Vietnamese UI included.
 - Vietnamese locale (`Tiếng Việt`) with English fallback
 
 Docs: [English](docs/DEX.md) · [Tiếng Việt](docs/DEX-VI.md)
-Release: [v0.1.1 notes](../../RELEASE_NOTES.md) · [Changelog](../../CHANGELOG.md)
+Release: [v0.1.2 notes](../../RELEASE_NOTES.md) · [Changelog](../../CHANGELOG.md)
 
 APK: see [Releases](https://github.com/nhanwork/winlator-for-dex/releases).
 Build locally with `cd app && ./gradlew assembleDebug`.

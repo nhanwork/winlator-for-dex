@@ -2,6 +2,22 @@
 
 All notable changes to Winlator DeX are documented here.
 
+## [0.1.2] - 2026-11-30
+
+DeX UI/UX cleanup after runtime verification.
+
+### Changed
+
+- Removed the floating gear/quick-action bar that covered the container render.
+- Paste moved from a floating button into the file-manager menu.
+- Left drawer is unlocked: swipe from the left edge, press Back or `Ctrl+Alt+G` to open it.
+- Drawer now includes **Release mouse**; keyboard, task manager, windows, magnifier, screen effect, help and exit stay in the same place.
+
+### Fixed
+
+- Creating a new container no longer auto-creates an `Uninstall Apps` shortcut.
+- Uninstall shortcut is created only after an EXE installation.
+
 ## [0.1.1] - 2026-11-30
 
 Hotfix for the v0.1.0 container startup regression.
@@ -78,5 +94,6 @@ First independent release built and published from `nhanwork/winlator-for-dex`.
 - APK is a debug-signed arm64-v8a build for DeX testing.
 - Runtime behavior still requires validation on the target Galaxy S25+/DeX device.
 
+[0.1.2]: https://github.com/nhanwork/winlator-for-dex/releases/tag/v0.1.2
 [0.1.1]: https://github.com/nhanwork/winlator-for-dex/releases/tag/v0.1.1
 [0.1.0]: https://github.com/nhanwork/winlator-for-dex/releases/tag/v0.1.0

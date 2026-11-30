@@ -1,44 +1,46 @@
-# Winlator DeX v0.1.1
+# Winlator DeX v0.1.2
 
-Hotfix for the v0.1.0 container startup regression.
+DeX UI/UX cleanup after runtime verification.
 
 ## Install
 
-1. Download `winlator-dex-v0.1.1.apk` below.
+1. Download `winlator-dex-v0.1.2.apk` below.
 2. Install as `com.winlator.dex`; upstream `com.winlator` can remain installed.
-3. Open on Samsung DeX or an external display. Rootfs version 25 is extracted automatically, then start the container.
+3. Open on Samsung DeX or an external display. Start a container; no floating buttons cover the render.
 
-- `versionCode`: 36
-- `versionName`: 0.1.1
-- Build ID: `v0.1.1-independent`
+- `versionCode`: 37
+- `versionName`: 0.1.2
+- Build ID: `v0.1.2-independent`
 - ABI: `arm64-v8a`
+
+## UI changes
+
+- Removed the floating gear/quick-action bar from the container render.
+- Paste moved from a floating button into the file-manager menu.
+- Left drawer is unlocked: swipe from the left edge, press Back or `Ctrl+Alt+G`.
+- Drawer now has **Release mouse** next to keyboard, task manager, active windows, magnifier, screen effect, help and exit.
 
 ## Fixed
 
-- Container startup failing with `shm_open: Invalid argument`, `ftruncate: Bad file descriptor`, and Wine exit status 1.
-- Root cause: the shorter independent package path changed fixed-size prefix copies in the bundled glibc, so Wine esync opened the shared-memory directory instead of its file.
-- Guest assets now use a same-length alias that resolves to `/data/data/com.winlator.dex/r`, preserving those binary prefix lengths.
-- Rootfs version bumped to 25 so existing installations automatically replace the broken libc and guest files.
+- Creating a new container no longer auto-creates an `Uninstall Apps` shortcut.
+- Uninstall shortcut is created only after an EXE installation, together with new Start Menu shortcuts.
 
-## Included from v0.1.0
+## Included from v0.1.1
 
+- Runtime fix for Wine esync `shm_open: Invalid argument` on the independent package path.
+- Rootfs version 25 with fixed-length guest path alias.
 - Independent package and runtime paths across native renderers, Box64, Wine rootfs and graphics drivers.
 - Smooth DeX mouse/keyboard routing with middle-click and horizontal scrolling.
 - Two-way plain-text clipboard sync between Android and Wine.
-- Container menu action to choose and install an EXE.
-- New Start Menu links become desktop shortcuts after installation.
-- `Uninstall Apps` shortcut opens Windows Apps/Programs and Features.
-- New DeX containers use 1920×1080, WineD3D, Normal startup and `WINEDLLOVERRIDES=powershell.exe=d`.
+- Container menu action to choose and install an EXE; new Start Menu links become desktop shortcuts after installation.
 - Vietnamese UI and English fallback.
 
-## CI and release
+## Verification in this release
 
-- Independent source/path guard passes.
-- Bundled guest archives pass stale-path verification.
-- Asset patch self-check verifies fixed-length path preservation.
+- Independent source/path guard passes, including checks for floating overlays and fresh-container shortcuts.
+- Bundled guest archives pass stale-path verification and fixed-length SHM prefix check.
 - Gradle unit tests and debug APK build run in GitHub Actions.
 - APK package and version are checked before release upload.
-- Release actions now run on Node 24; deprecated Node 20/setup-java v4 warnings are removed.
 
 ## Known limitations
 

@@ -22,7 +22,7 @@ Office-first: absolute mouse, no pointer trap, Vietnamese UI included.
 2. Install as `com.winlator.dex`; upstream `com.winlator` can stay installed.
 3. Wait for system files extraction, then create a new container.
 
-Release details: [v0.1.1 notes](RELEASE_NOTES.md) · [Changelog](CHANGELOG.md)
+Release details: [v0.1.2 notes](RELEASE_NOTES.md) · [Changelog](CHANGELOG.md)
 
 Guides: [English](app/docs/DEX.md) · [Tiếng Việt](app/docs/DEX-VI.md).
 
@@ -32,7 +32,7 @@ The package, native renderers, Box64, Wine rootfs and guest drivers all use
 ## Useful Tips
 
 - Use Samsung DeX or an external display; the app exits with a notice on phones.
-- DeX uses an absolute pointer without capture. `Ctrl+Alt+G` opens the menu.
+- Left drawer: swipe from the left edge, press Back, or `Ctrl+Alt+G`. No floating buttons over the render.
 - Android ↔ Wine plain-text clipboard sync is on by default and can be disabled in Settings.
 - Container menu > Install EXE: choose a `.exe`, install it, then new Start Menu links become desktop shortcuts.
 - `Uninstall Apps` on the desktop opens Windows Programs and Features.

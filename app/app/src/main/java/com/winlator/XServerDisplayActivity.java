@@ -250,6 +250,7 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
         inputControlsManager = new InputControlsManager(this);
         xServer = new XServer(this, screenInfo);
         xServer.setWinHandler(winHandler);
+        xServer.selectionManager.setClipboardCallback(text -> runOnUiThread(() -> applyWineClipboard(text)));
         final boolean[] flags = {false, shortcut != null || getIntent().hasExtra("exec_path")};
         xServer.windowManager.addOnWindowModificationListener(new WindowManager.OnWindowModificationListener() {
             @Override
@@ -280,6 +281,11 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
             public void onUnmapWindow(Window window) {
                 changeFrameRatingVisibility(window, false);
             }
+
+            @Override
+            public void onModifyWindowProperty(Window window, Property property) {
+                xServer.selectionManager.onClipboardPropertyChanged(window, property);
+            }
         });
 
         setupUI();
@@ -297,6 +303,12 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
     @Override
     protected void attachBaseContext(Context newBase) {
         super.attachBaseContext(LocaleHelper.setSystemLocale(newBase));
+    }
+
+    private void applyWineClipboard(String text) {
+        if (clipboardManager == null || text.equals(lastPushedClip)) return;
+        lastPushedClip = text;
+        clipboardManager.setPrimaryClip(ClipData.newPlainText("Winlator DeX", text));
     }
 
     @Override
@@ -872,7 +884,9 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
 
     @Override
     public boolean dispatchGenericMotionEvent(MotionEvent event) {
-        return !winHandler.onGenericMotionEvent(event) && !touchpadView.onExternalMouseEvent(event) && super.dispatchGenericMotionEvent(event);
+        if (winHandler.onGenericMotionEvent(event)) return true;
+        if (touchpadView.onExternalMouseEvent(event)) return true;
+        return super.dispatchGenericMotionEvent(event);
     }
 
     @Override
@@ -883,8 +897,10 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
             if (!drawerLayout.isDrawerOpen(GravityCompat.START)) drawerLayout.openDrawer(GravityCompat.START);
             return true;
         }
-        return (!inputControlsView.onKeyEvent(event) && !winHandler.onKeyEvent(event) && xServer.keyboard.onKeyEvent(event)) ||
-               (!ExternalController.isGameController(event.getDevice()) && super.dispatchKeyEvent(event));
+        if (inputControlsView.onKeyEvent(event)) return true;
+        if (winHandler.onKeyEvent(event)) return true;
+        if (xServer.keyboard.onKeyEvent(event)) return true;
+        return !ExternalController.isGameController(event.getDevice()) && super.dispatchKeyEvent(event);
     }
 
     public InputControlsView getInputControlsView() {

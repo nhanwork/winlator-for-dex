@@ -424,6 +424,9 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
                     else if (actionButton == MotionEvent.BUTTON_SECONDARY) {
                         xServer.injectPointerButtonPress(Pointer.Button.BUTTON_RIGHT);
                     }
+                    else if (actionButton == MotionEvent.BUTTON_TERTIARY) {
+                        xServer.injectPointerButtonPress(Pointer.Button.BUTTON_MIDDLE);
+                    }
                     handled = true;
                     break;
                 case MotionEvent.ACTION_BUTTON_RELEASE:
@@ -433,9 +436,13 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
                     else if (actionButton == MotionEvent.BUTTON_SECONDARY) {
                         xServer.injectPointerButtonRelease(Pointer.Button.BUTTON_RIGHT);
                     }
+                    else if (actionButton == MotionEvent.BUTTON_TERTIARY) {
+                        xServer.injectPointerButtonRelease(Pointer.Button.BUTTON_MIDDLE);
+                    }
                     handled = true;
                     break;
                 case MotionEvent.ACTION_HOVER_MOVE:
+                case MotionEvent.ACTION_MOVE:
                     float[] transformedPoint = XForm.transformPoint(xform, event.getX(), event.getY());
                     xServer.injectPointerMove((int)transformedPoint[0], (int)transformedPoint[1]);
                     handled = true;
@@ -449,6 +456,15 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
                     else if (scrollY >= 1.0f) {
                         xServer.injectPointerButtonPress(Pointer.Button.BUTTON_SCROLL_UP);
                         xServer.injectPointerButtonRelease(Pointer.Button.BUTTON_SCROLL_UP);
+                    }
+                    float scrollX = event.getAxisValue(MotionEvent.AXIS_HSCROLL);
+                    if (scrollX <= -1.0f) {
+                        xServer.injectPointerButtonPress(Pointer.Button.BUTTON_SCROLL_CLICK_LEFT);
+                        xServer.injectPointerButtonRelease(Pointer.Button.BUTTON_SCROLL_CLICK_LEFT);
+                    }
+                    else if (scrollX >= 1.0f) {
+                        xServer.injectPointerButtonPress(Pointer.Button.BUTTON_SCROLL_CLICK_RIGHT);
+                        xServer.injectPointerButtonRelease(Pointer.Button.BUTTON_SCROLL_CLICK_RIGHT);
                     }
                     handled = true;
                     break;

@@ -2,10 +2,13 @@ package com.winlator.xserver;
 
 import android.util.SparseArray;
 
+import com.winlator.core.Callback;
 import com.winlator.xserver.events.SelectionClear;
+import com.winlator.xserver.events.SelectionRequest;
 
 public class SelectionManager implements XResourceManager.OnResourceLifecycleListener {
     private final SparseArray<Selection> selections = new SparseArray<>();
+    private Callback<String> clipboardCallback;
 
     public SelectionManager(WindowManager windowManager) {
         windowManager.addOnResourceLifecycleListener(this);
@@ -23,6 +26,10 @@ public class SelectionManager implements XResourceManager.OnResourceLifecycleLis
         }
         selection.owner = owner;
         selection.client = client;
+
+        if (atom == Atom.CLIPBOARD && owner != null) {
+            client.sendEvent(new SelectionRequest(timestamp, owner, owner, atom, Atom.UTF8_STRING, Atom.WINLATOR_CLIPBOARD));
+        }
     }
 
     public Selection getSelection(int atom) {
@@ -31,6 +38,18 @@ public class SelectionManager implements XResourceManager.OnResourceLifecycleLis
         selection = new Selection();
         selections.put(atom, selection);
         return selection;
+    }
+
+    public void setClipboardCallback(Callback<String> callback) {
+        clipboardCallback = callback;
+    }
+
+    public void onClipboardPropertyChanged(Window window, Property property) {
+        if (property.name != Atom.WINLATOR_CLIPBOARD || property.type != Atom.UTF8_STRING) return;
+        Selection selection = getSelection(Atom.CLIPBOARD);
+        if (selection.owner != window || clipboardCallback == null) return;
+        String text = property.toString();
+        if (!text.isEmpty()) clipboardCallback.call(text);
     }
 
     @Override

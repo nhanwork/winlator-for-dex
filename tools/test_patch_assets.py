@@ -1,13 +1,28 @@
 #!/usr/bin/env python3
+import posixpath
+import subprocess
 import tempfile
 from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from patch_assets import NEW, NEW_WIDE, OLD, OLD_WIDE, patch_c_strings, patch_file
+from patch_assets import NEW, NEW_WIDE, OLD, OLD_WIDE, SHORT, patch_c_strings, patch_file
+
+
+def test_rootfs_shm_prefix():
+    archive = Path(__file__).resolve().parents[1] / "app/app/src/main/assets/rootfs.tzst"
+    libc = subprocess.check_output(["tar", "--zstd", "-xOf", str(archive), "./usr/lib/libc.so.6"])
+    prefix = NEW + b"/tmp/shm/"
+    assert len(prefix) == 45
+    assert b"\0" not in prefix
+    assert prefix + b"\0" in libc
+    assert SHORT + b"/tmp/shm/" not in libc
 
 
 def main():
+    test_rootfs_shm_prefix()
+    assert len(NEW) == len(OLD), "guest path alias must preserve binary prefix lengths"
+    assert posixpath.normpath(NEW.decode()) == SHORT.decode()
     data, count = patch_c_strings(OLD + b"/a:" + OLD + b"/b\0tail", OLD, NEW)
     assert count == 2
     assert OLD not in data
@@ -17,8 +32,12 @@ def main():
     suffix = b"/lib/libc.so.6\0tail"
     data, count = patch_c_strings(OLD + suffix, OLD, NEW)
     assert count == 1
-    assert data == NEW + b"/lib/libc.so.6\0" + b"\0" * (len(OLD) - len(NEW)) + b"tail"
+    assert data == NEW + b"/lib/libc.so.6\0tail"
 
+    shm_prefix, count = patch_c_strings(OLD + b"/tmp/shm/\0", OLD, NEW)
+    assert count == 1
+    assert shm_prefix == NEW + b"/tmp/shm/\0"
+    assert len(shm_prefix) == 46
     wide_suffix = "/lib/libc.so.6\0".encode("utf-16le")
     data, count = patch_c_strings(OLD_WIDE + wide_suffix, OLD_WIDE, NEW_WIDE)
     assert count == 1

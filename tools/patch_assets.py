@@ -8,8 +8,11 @@ import subprocess
 import tempfile
 
 OLD = b"/data/data/com.winlator/files/rootfs"
-NEW = b"/data/data/com.winlator.dex/r"
+SHORT = b"/data/data/com.winlator.dex/r"
+# Keep the upstream length: patched glibc copies fixed-size path prefixes.
+NEW = SHORT + b"/.././r"
 OLD_WIDE = OLD.decode().encode("utf-16le")
+SHORT_WIDE = SHORT.decode().encode("utf-16le")
 NEW_WIDE = NEW.decode().encode("utf-16le")
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / "app/app/src/main/assets"
@@ -18,6 +21,11 @@ WORK = ROOT / ".work/asset-patch"
 
 def contains_old(data):
     return OLD in data or OLD_WIDE in data
+
+
+def contains_stale(data):
+    data = data.replace(NEW, b"").replace(NEW_WIDE, b"")
+    return any(path in data for path in (OLD, SHORT, OLD_WIDE, SHORT_WIDE))
 
 
 def patch_c_strings(data, old, new):
@@ -95,9 +103,10 @@ def pack(tree, archive):
 def tree_contains_old(tree):
     for path in tree.rglob("*"):
         if path.is_symlink():
-            if OLD.decode() in os.readlink(path):
+            target = os.readlink(path)
+            if OLD.decode() in target or SHORT.decode() in target.replace(NEW.decode(), ""):
                 return True
-        elif path.is_file() and contains_old(path.read_bytes()):
+        elif path.is_file() and contains_stale(path.read_bytes()):
             return True
     return False
 
@@ -118,8 +127,8 @@ def main():
                 if count:
                     failures.append(str(archive.relative_to(ROOT)))
             elif count:
-                if patch_tree(tree):
-                    raise RuntimeError(f"old guest path remains in {archive}")
+                if tree_contains_old(tree):
+                    raise RuntimeError(f"stale guest path remains in {archive}")
                 pack(tree, archive)
                 patched += 1
                 print(f"patched {archive.relative_to(ROOT)} ({count} strings)")

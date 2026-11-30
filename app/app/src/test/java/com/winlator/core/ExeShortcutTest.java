@@ -5,6 +5,8 @@ import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 
+import com.winlator.container.Container;
+
 import org.junit.Test;
 
 import java.io.File;
@@ -28,6 +30,17 @@ public class ExeShortcutTest {
         String content = new String(Files.readAllBytes(shortcut.toPath()), StandardCharsets.UTF_8);
         assertTrue(content.contains("Exec=wine \"C:\\Program Files\\My App\\app.exe\""));
         assertTrue(shortcut.exists());
+    }
+
+    @Test
+    public void freshContainerGetsNoDesktopShortcut() throws Exception {
+        File root = Files.createTempDirectory("dex-fresh-container").toFile();
+        Container container = new Container(1);
+        container.setRootDir(root);
+
+        assertEquals(0, WineUtils.createShortcutsFromStartMenu(container, System.currentTimeMillis()));
+        File desktop = new File(container.getUserDir(), "Desktop");
+        assertFalse(new File(desktop, "Uninstall Apps.desktop").exists());
     }
 
     @Test

@@ -10,10 +10,12 @@ Office-first: absolute mouse, no pointer trap, Vietnamese UI included.
 - Requires Samsung DeX or an external display (exits on phones)
 - No game mode, no relative mouse, no logs console, no gamepad/touch-profile UI
 - Touch gestures still work; office input is mouse + keyboard first
-- Quick-action toolbar, DeX clipboard sync, per-device recommended config
+- Quick-action toolbar, two-way DeX clipboard sync, per-device recommended config
+- Container EXE installer with automatic desktop shortcuts and uninstall shortcut
 - Vietnamese locale (`Tiếng Việt`) with English fallback
 
 Docs: [English](docs/DEX.md) · [Tiếng Việt](docs/DEX-VI.md)
+Release: [v0.1.0 notes](../../RELEASE_NOTES.md) · [Changelog](../../CHANGELOG.md)
 
 APK: see [Releases](https://github.com/nhanwork/winlator-for-dex/releases).
 Build locally with `cd app && ./gradlew assembleDebug`.

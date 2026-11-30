@@ -11,10 +11,9 @@ with a notice on phones.
 ## Mouse
 
 - No automatic pointer capture on DeX. The cursor moves absolutely.
-- Push the mouse to a screen edge to release capture (desktop mode only).
-- Floating exit button appears while captured; `Ctrl+Alt+G` releases
-  capture and opens the menu; Back and menu actions also release.
+- `Ctrl+Alt+G` opens the menu; Back and menu actions release capture on non-DeX desktop displays.
 - Cursor sensitivity follows the DeX system pointer speed.
+- Middle-click and horizontal scrolling are forwarded to Wine.
 
 ## Quick actions toolbar
 
@@ -22,8 +21,17 @@ Top-right gear button expands: keyboard, release mouse, open menu.
 
 ## Clipboard
 
-Android-to-Wine sync is on by default on DeX and live (external changes
-are pushed immediately). You can turn it off in Settings; off stays off.
+Android ↔ Wine plain-text sync is on by default on DeX. Android changes are
+pushed immediately; Wine clipboard changes are read through X11 selection and
+copied back to Android. You can turn Android-to-Wine sync off in Settings.
+
+## Install EXE and shortcuts
+
+Container menu > **Install EXE** opens the Android document picker. The app
+validates the `.exe` filename, copies it to `C:\Program Files\DeX Apps`, and
+launches it inside the selected container. After the guest exits, new Start
+Menu `.lnk` entries are turned into desktop shortcuts. `Uninstall Apps` opens
+`C:\windows\system32\appwiz.cpl`.
 
 ## Recommended config (Galaxy S25+ / Snapdragon 8 Elite, Adreno 830)
 
@@ -43,7 +51,8 @@ Wine apps get LC_ALL=vi_VN.UTF-8 when Vietnamese is selected.
 ## Logs for crash reports
 
 Every session writes `Documents/WinlatorDeX/logs.txt`. Java crashes append to
-`Documents/WinlatorDeX/crash.txt`. Attach both when reporting a crash.
+`Documents/WinlatorDeX/crash.txt`. Startup milestones are in
+`Documents/WinlatorDeX/startup.log`. Attach all three when reporting a crash.
 
 ## Build
 
@@ -54,11 +63,11 @@ cd app
 ./gradlew assembleDebug
 ```
 
-Output: `app/build/outputs/apk/debug/app-debug.apk`.
-The package is `com.winlator.dex`; native renderers and bundled Wine drivers
-receive the same independent runtime path through `APP_PACKAGE_NAME`.
+Output: `app/app/build/outputs/apk/debug/app-debug.apk` when run from the
+repository root. The package is `com.winlator.dex`; native renderers and bundled
+Wine drivers use the independent runtime rootfs `/data/data/com.winlator.dex/r`.
 
 ## Upstream
 
-DeX fixes proposed at brunodev85/winlator-app#110. This repo diverges
-DeX-only (no game mode, no logs console, no phone support).
+Based on [brunodev85/winlator-app](https://github.com/brunodev85/winlator-app).
+This repository is a standalone DeX-only fork.

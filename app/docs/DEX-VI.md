@@ -13,10 +13,9 @@ thường, ứng dụng sẽ báo và tự thoát.
 
 - Trên DeX không tự giữ (capture) chuột ngoài — con trỏ chạy tuyệt đối
   như máy tính thật.
-- Đẩy chuột ra ria màn hình để thoát capture (chỉ ở chế độ desktop).
-- Nút nổi hiện khi đang capture; phím `Ctrl+Alt+G` thả chuột và mở menu;
-  phím Back và các mục menu cũng tự thả chuột.
+- `Ctrl+Alt+G` mở menu; phím Back và các mục menu thả capture ở màn hình desktop không-DeX.
 - Tốc độ chuột ăn theo tốc độ chuột của DeX trong Cài đặt hệ thống.
+- Hỗ trợ chuột giữa và cuộn ngang trong Wine.
 
 ## Thanh thao tác nhanh
 
@@ -24,8 +23,16 @@ Nút bánh răng góc trên-phải bung ra: bàn phím, thả chuột, mở menu
 
 ## Copy/paste
 
-Mặc định trên DeX tự bật đồng bộ clipboard Android → Wine, đổi clipboard
-bên ngoài là đẩy vào ngay. Tắt trong Cài đặt thì giữ nguyên tắt.
+Mặc định trên DeX đồng bộ clipboard dạng văn bản hai chiều Android ↔ Wine.
+Clipboard Android đổi là đẩy vào ngay; clipboard Wine được đọc qua X11 selection
+rồi copy về Android. Có thể tắt đồng bộ Android → Wine trong Cài đặt.
+
+## Cài EXE và tạo lối tắt
+
+Menu container > **Cài EXE** mở bộ chọn file Android. App kiểm tra đuôi `.exe`,
+copy vào `C:\Program Files\DeX Apps` rồi chạy trong container đã chọn. Sau khi
+Wine thoát, các `.lnk` mới trong Start Menu được tạo thành lối tắt desktop.
+`Uninstall Apps` mở `C:\windows\system32\appwiz.cpl`.
 
 ## Cấu hình khuyên dùng (Galaxy S25+ / Snapdragon 8 Elite)
 
@@ -44,7 +51,8 @@ Cài đặt > Ngôn ngữ > Tiếng Việt. Chuỗi nào chưa dịch sẽ hiệ
 ## Lấy log khi crash
 
 Mỗi phiên chạy ghi vào `Documents/WinlatorDeX/logs.txt`. Crash của app nối thêm
-vào `Documents/WinlatorDeX/crash.txt`. Gửi cả hai file khi báo lỗi.
+vào `Documents/WinlatorDeX/crash.txt`. Mốc khởi động nằm trong
+`Documents/WinlatorDeX/startup.log`. Gửi cả ba file khi báo lỗi.
 
 ## Lấy file APK
 
@@ -56,11 +64,11 @@ cd app
 ./gradlew assembleDebug
 ```
 
-APK nằm ở `app/build/outputs/apk/debug/app-debug.apk`. Package là
-`com.winlator.dex`; renderer native và driver Wine dùng chung đường dẫn runtime
-độc lập qua `APP_PACKAGE_NAME`.
+APK nằm ở `app/app/build/outputs/apk/debug/app-debug.apk` nếu chạy từ thư mục
+repo. Package là `com.winlator.dex`; renderer native và driver Wine dùng chung
+rootfs độc lập `/data/data/com.winlator.dex/r`.
 
 ## Liên quan bản gốc
 
-Các sửa DeX đã gửi về brunodev85/winlator-app#110. Repo này đi hướng
-riêng chỉ-DeX (bỏ game mode, bỏ console log, không hỗ trợ điện thoại).
+Dựa trên [brunodev85/winlator-app](https://github.com/brunodev85/winlator-app).
+Repo này là bản DeX độc lập, không còn submodule hay phụ thuộc runtime package gốc.

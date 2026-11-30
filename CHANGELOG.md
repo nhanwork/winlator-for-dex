@@ -1,0 +1,62 @@
+# Changelog
+
+All notable changes to Winlator DeX are documented here.
+
+## [0.1.0] - 2026-11-30
+
+First independent release built and published from `nhanwork/winlator-for-dex`.
+
+### Added
+
+- Android package `com.winlator.dex`, independent from upstream `com.winlator`.
+- EXE installer entry in each container menu.
+  - Uses the Android document picker.
+  - Accepts `.exe` files only.
+  - Copies installers into `C:\Program Files\DeX Apps`.
+  - Launches the copied installer in the selected container.
+- Automatic desktop shortcuts for new Start Menu `.lnk` entries after installation.
+- Persistent `Uninstall Apps` desktop shortcut opening `appwiz.cpl`.
+- Clipboard sync from Wine to Android through X11 selection.
+- GitHub Actions CI for path guards, asset verification, unit tests and APK builds.
+- Tagged release workflow with APK package/version verification.
+
+### Changed
+
+- Runtime rootfs moved to `/data/data/com.winlator.dex/r`.
+- Bundled Box64, Wine rootfs, container pattern and graphics drivers repointed to the independent package.
+- New DeX containers use:
+  - `1920x1080` screen on DeX/presentation displays.
+  - WineD3D by default.
+  - Normal startup services.
+  - `WINEDLLOVERRIDES=powershell.exe=d`.
+  - Performance Box64 preset.
+- External mouse handling now consumes movement/button events correctly.
+- Added middle-click and horizontal-scroll handling.
+- Shortcut parser now handles quoted DOS paths and `start.exe ""` wrappers correctly.
+- Documentation updated to remove upstream PR/package constraints.
+
+### Fixed
+
+- Black screen caused by native/guest binaries using upstream package paths.
+- Mouse drag movement being dropped on DeX.
+- Right/middle mouse button and horizontal scrolling not reaching Wine.
+- Clipboard only syncing Android → Wine.
+- AGP 8.4 compatibility:
+  - CMake arguments moved under `defaultConfig`.
+  - Generated `BuildConfig` explicitly enabled.
+- Submodule dependency removed; app, Gladio and Vortek source are vendored in this repository.
+
+### Security
+
+- Installer filenames are validated and stripped of reserved path characters before copying.
+- FileProvider authority follows the independent application ID.
+- CI rejects stale upstream runtime paths in source and bundled assets.
+
+### Known limitations
+
+- Clipboard bridge currently syncs plain text, not images or file lists.
+- Automatic shortcut discovery depends on the installer creating Start Menu `.lnk` files.
+- APK is a debug-signed arm64-v8a build for DeX testing.
+- Runtime behavior still requires validation on the target Galaxy S25+/DeX device.
+
+[0.1.0]: https://github.com/nhanwork/winlator-for-dex/releases/tag/v0.1.0

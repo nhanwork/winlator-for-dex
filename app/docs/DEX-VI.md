@@ -48,8 +48,17 @@ vào `Documents/WinlatorDeX/crash.txt`. Gửi cả hai file khi báo lỗi.
 
 ## Lấy file APK
 
-Vào mục Releases của repo, tải file APK ở bản `v*` mới nhất — do
-GitHub Actions tự build khi gắn thẻ.
+Tải bản mới nhất ở mục [Releases](https://github.com/nhanwork/winlator-for-dex/releases)
+nếu có. Hoặc build local bằng Android SDK/NDK:
+
+```sh
+cd app
+./gradlew assembleDebug
+```
+
+APK nằm ở `app/build/outputs/apk/debug/app-debug.apk`. Package là
+`com.winlator.dex`; renderer native và driver Wine dùng chung đường dẫn runtime
+độc lập qua `APP_PACKAGE_NAME`.
 
 ## Liên quan bản gốc
 

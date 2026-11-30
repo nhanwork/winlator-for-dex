@@ -15,7 +15,8 @@ Office-first: absolute mouse, no pointer trap, Vietnamese UI included.
 
 Docs: [English](docs/DEX.md) · [Tiếng Việt](docs/DEX-VI.md)
 
-APK: see [Releases](../../releases) (`v*` tags are built by CI).
+APK: see [Releases](https://github.com/nhanwork/winlator-for-dex/releases).
+Build locally with `cd app && ./gradlew assembleDebug`.
 
 The Android package is `com.winlator.dex`. Native renderers, Box64, Wine
 rootfs and guest drivers use the same independent runtime path.

@@ -10,11 +10,17 @@ assignees: ''
 Please describe the issue in as much detail as possible.
 
 ### General Information
-- Winlator Version:
-- Smartphone Model:
+- Winlator DeX Version:
+- APK versionName / versionCode:
+- Device Model:
+- Mode: Samsung DeX / external display
 
 ### Container Settings
 - Graphics Driver:
 - DX Wrapper:
 - Audio Driver:
 - Box64 Version:
+
+### Logs
+Attach `Documents/WinlatorDeX/logs.txt` and, if present,
+`Documents/WinlatorDeX/crash.txt`.

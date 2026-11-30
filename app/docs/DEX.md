@@ -47,10 +47,16 @@ Every session writes `Documents/WinlatorDeX/logs.txt`. Java crashes append to
 
 ## Build
 
-Tag `v*` (or manual dispatch) runs `.github/workflows/build-dex-apk.yml`
-and attaches the debug APK to the GitHub release. CI rejects package names
-other than `com.winlator`: native renderers and bundled Wine drivers use
-that path for their Unix sockets and cache.
+With Android SDK and NDK installed, build the debug APK locally:
+
+```sh
+cd app
+./gradlew assembleDebug
+```
+
+Output: `app/build/outputs/apk/debug/app-debug.apk`.
+The package is `com.winlator.dex`; native renderers and bundled Wine drivers
+receive the same independent runtime path through `APP_PACKAGE_NAME`.
 
 ## Upstream
 

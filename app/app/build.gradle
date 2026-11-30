@@ -5,7 +5,7 @@ android {
     compileSdk 35
 
     defaultConfig {
-        // Independent package; guest assets are repointed by tools/patch-assets.py.
+        // Independent package; guest assets are repointed by tools/patch_assets.py.
         applicationId 'com.winlator.dex'
         minSdkVersion 26
         targetSdkVersion 28
@@ -17,6 +17,10 @@ android {
                 arguments.add("-DAPP_PACKAGE_NAME=${android.defaultConfig.applicationId}")
             }
         }
+    }
+
+    buildFeatures {
+        buildConfig true
     }
 
     buildTypes {

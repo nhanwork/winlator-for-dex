@@ -5,8 +5,6 @@ import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 
-import com.winlator.container.Container;
-
 import org.junit.Test;
 
 import java.io.File;
@@ -35,11 +33,12 @@ public class ExeShortcutTest {
     @Test
     public void freshContainerGetsNoDesktopShortcut() throws Exception {
         File root = Files.createTempDirectory("dex-fresh-container").toFile();
-        Container container = new Container(1);
-        container.setRootDir(root);
+        File desktop = new File(root, "Desktop");
+        assertTrue(desktop.mkdirs());
 
-        assertEquals(0, WineUtils.createShortcutsFromStartMenu(container, System.currentTimeMillis()));
-        File desktop = new File(container.getUserDir(), "Desktop");
+        ArrayList<File> links = new ArrayList<>();
+        WineUtils.collectShortcutFiles(new File(root, "Start Menu"), System.currentTimeMillis(), links);
+        assertEquals(0, links.size());
         assertFalse(new File(desktop, "Uninstall Apps.desktop").exists());
     }
 

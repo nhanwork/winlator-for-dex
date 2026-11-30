@@ -1,0 +1,9 @@
+.work/
+*.iml
+.gradle/
+local.properties
+app/build/
+build/
+*.apk
+*.aab
+__pycache__/

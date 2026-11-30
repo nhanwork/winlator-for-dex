@@ -38,6 +38,10 @@ android {
         checkReleaseBuilds false
     }
 
+    aaptOptions {
+        noCompress "tzst"
+    }
+
     ndkVersion '24.0.8215888'
 
     externalNativeBuild {

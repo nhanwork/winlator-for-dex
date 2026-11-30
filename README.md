@@ -23,7 +23,7 @@ the upstream app.
 2. Install as `com.winlator.dex`; the standard Winlator package can stay installed.
 3. If `com.winlator.dex` 0.1.0–0.1.2 is installed, uninstall it first: the new versionCode restarts at 4.
 
-Release details: [v0.1.3 notes](RELEASE_NOTES.md) · [Changelog](CHANGELOG.md)
+Release details: [v0.1.4 notes](RELEASE_NOTES.md) · [Changelog](CHANGELOG.md)
 
 Guides: [English](app/docs/DEX.md) · [Tiếng Việt](app/docs/DEX-VI.md).
 
@@ -33,9 +33,9 @@ The package, native renderers, Box64, Wine rootfs and guest drivers all use
 ## Useful Tips
 
 - Use Samsung DeX or an external display; the app exits with a notice on phones.
-- Left drawer: swipe from the left edge, press Back, or `Ctrl+Alt+G`. No floating buttons over the render.
+- Mouse capture is off by default. In fullscreen the virtual cursor follows DeX pixel-for-pixel.
 - Android ↔ Wine plain-text clipboard sync is on by default and can be disabled in Settings.
-- Container menu > Install EXE: choose a `.exe`, install it, then new Start Menu links become desktop shortcuts.
+- Container menu > Install EXE: picker accepts `.exe`, starts in `Download`, then new Start Menu links become desktop shortcuts.
 - `Uninstall Apps` on the desktop opens Windows Programs and Features.
 - For .NET Framework apps, install `Wine Mono` from Start Menu -> System Tools -> Installers.
 - If an app is unstable, try another Box64 preset in Container Settings -> Advanced.

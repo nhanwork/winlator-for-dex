@@ -2,6 +2,20 @@
 
 All notable changes to Winlator DeX are documented here.
 
+## [0.1.4] - 2026-11-30
+
+DeX pointer and EXE picker refinements.
+
+### Changed
+
+- Pointer capture defaults to off, both in Settings and when a container starts.
+- Fullscreen mouse mapping uses per-axis display→guest scaling, so the Wine cursor follows the DeX cursor 1:1 instead of letterbox aspect scaling.
+- EXE picker uses `ACTION_OPEN_DOCUMENT` with `*/*` and starts in `Download`; `.exe` validation still happens after selection.
+
+### Removed
+
+- Unused DeX system-pointer-speed multiplier.
+
 ## [0.1.3] - 2026-11-30
 
 Standalone variant release with restarted version numbering.
@@ -108,6 +122,7 @@ First independent release built and published from `nhanwork/winlator-for-dex`.
 - APK is a debug-signed arm64-v8a build for DeX testing.
 - Runtime behavior still requires validation on the target Galaxy S25+/DeX device.
 
+[0.1.4]: https://github.com/nhanwork/winlator-for-dex/releases/tag/v0.1.4
 [0.1.3]: https://github.com/nhanwork/winlator-for-dex/releases/tag/v0.1.3
 [0.1.2]: https://github.com/nhanwork/winlator-for-dex/releases/tag/v0.1.2
 [0.1.1]: https://github.com/nhanwork/winlator-for-dex/releases/tag/v0.1.1

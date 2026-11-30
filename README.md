@@ -22,7 +22,7 @@ Office-first: absolute mouse, no pointer trap, Vietnamese UI included.
 2. Install as `com.winlator.dex`; upstream `com.winlator` can stay installed.
 3. Wait for system files extraction, then create a new container.
 
-Release details: [v0.1.0 notes](RELEASE_NOTES.md) · [Changelog](CHANGELOG.md)
+Release details: [v0.1.1 notes](RELEASE_NOTES.md) · [Changelog](CHANGELOG.md)
 
 Guides: [English](app/docs/DEX.md) · [Tiếng Việt](app/docs/DEX-VI.md).
 

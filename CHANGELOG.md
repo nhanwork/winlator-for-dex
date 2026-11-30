@@ -2,6 +2,25 @@
 
 All notable changes to Winlator DeX are documented here.
 
+## [0.1.1] - 2026-11-30
+
+Hotfix for the v0.1.0 container startup regression.
+
+### Fixed
+
+- Container startup failing with `shm_open: Invalid argument` and Wine exit status 1.
+- Embedded guest paths now use a same-length alias that resolves to `/data/data/com.winlator.dex/r`, preserving fixed-size glibc shared-memory prefixes.
+- Rootfs version bumped to 25 so existing installations automatically extract the repaired libc and guest assets.
+
+### Changed
+
+- Release versionCode is now 36 and build ID is `v0.1.1-independent`.
+- GitHub Actions now use Node 24-based checkout, Java setup, artifact upload and release actions.
+
+### Known limitations
+
+- The runtime fix still needs confirmation on the target Galaxy S25+/DeX device.
+
 ## [0.1.0] - 2026-11-30
 
 First independent release built and published from `nhanwork/winlator-for-dex`.
@@ -59,4 +78,5 @@ First independent release built and published from `nhanwork/winlator-for-dex`.
 - APK is a debug-signed arm64-v8a build for DeX testing.
 - Runtime behavior still requires validation on the target Galaxy S25+/DeX device.
 
+[0.1.1]: https://github.com/nhanwork/winlator-for-dex/releases/tag/v0.1.1
 [0.1.0]: https://github.com/nhanwork/winlator-for-dex/releases/tag/v0.1.0

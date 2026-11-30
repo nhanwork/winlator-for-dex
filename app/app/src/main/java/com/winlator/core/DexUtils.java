@@ -5,7 +5,6 @@ import android.app.UiModeManager;
 import android.content.Context;
 import android.content.res.Configuration;
 import android.hardware.display.DisplayManager;
-import android.provider.Settings;
 import android.view.Display;
 import android.view.MotionEvent;
 import android.view.View;
@@ -19,7 +18,7 @@ import com.winlator.widget.LogView;
 
 public abstract class DexUtils {
     // Bump on every release so startup.log identifies the running build.
-    public static final String FORK_BUILD = "v0.1.3-independent";
+    public static final String FORK_BUILD = "v0.1.4-independent";
     private static final String SAMSUNG_DEX_FEATURE = "com.samsung.feature.samsung_dex";
 
     public static boolean isDesktopMode(Context context) {
@@ -50,16 +49,6 @@ public abstract class DexUtils {
         }
         catch (Exception ignored) {}
         return false;
-    }
-
-    // System pointer speed (-7..7) -> multiplier, so the DeX mouse feel carries into Wine.
-    public static float getSystemPointerSpeedFactor(Context context) {
-        int speed = 0;
-        try {
-            speed = Settings.System.getInt(context.getContentResolver(), "pointer_speed", 0);
-        }
-        catch (Exception ignored) {}
-        return Math.max(0.25f, Math.min(2.0f, 1.0f + speed * 0.1f));
     }
 
     // On DeX, dropdown spinners are hard to scroll with a mouse. Show the

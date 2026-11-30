@@ -31,10 +31,10 @@ if not re.search(r"applicationId\s+'com\.winlator\.dex'", build):
     errors.append("applicationId is not com.winlator.dex")
 if "-DAPP_PACKAGE_NAME=${android.defaultConfig.applicationId}" not in build:
     errors.append("CMake APP_PACKAGE_NAME is not wired to applicationId")
-if "versionCode 4" not in build or 'versionName "0.1.3"' not in build:
+if "versionCode 5" not in build or 'versionName "0.1.4"' not in build:
     errors.append("release version metadata is stale")
 dex_utils = (ROOT / "app/app/src/main/java/com/winlator/core/DexUtils.java").read_text()
-if 'FORK_BUILD = "v0.1.3-independent"' not in dex_utils:
+if 'FORK_BUILD = "v0.1.4-independent"' not in dex_utils:
     errors.append("release build ID is stale")
 manifest = (ROOT / "app/app/src/main/AndroidManifest.xml").read_text()
 if 'android:authorities="com.winlator.dex.FileProvider"' not in manifest:
@@ -47,6 +47,16 @@ if "setupQuickBar" in display or "LOCK_MODE_LOCKED_CLOSED" in display:
     errors.append("container render still has floating quick actions or a locked drawer")
 if display.count("WineUtils.createUninstallShortcut(container)") != 1:
     errors.append("uninstall shortcut must be created only after EXE installation")
+display = (ROOT / "app/app/src/main/java/com/winlator/XServerDisplayActivity.java").read_text()
+settings_java = (ROOT / "app/app/src/main/java/com/winlator/SettingsFragment.java").read_text()
+containers_fragment = (ROOT / "app/app/src/main/java/com/winlator/ContainersFragment.java").read_text()
+if 'getBoolean("capture_pointer_on_external_mouse", true)' in display + settings_java:
+    errors.append("pointer capture still defaults to on")
+if 'intent.setType("*/*")' not in containers_fragment or "EXTRA_INITIAL_URI" not in containers_fragment:
+    errors.append("EXE picker does not allow all files or start in Downloads")
+touchpad = (ROOT / "app/app/src/main/java/com/winlator/widget/TouchpadView.java").read_text()
+if "x * xServer.screenInfo.width / outerWidth" not in touchpad:
+    errors.append("DeX mouse mapping does not follow display pixels")
 layout = (ROOT / "app/app/src/main/res/layout/base_file_manager_fragment.xml").read_text()
 if "BTPaste" in layout:
     errors.append("paste floating action button still overlays the file manager")

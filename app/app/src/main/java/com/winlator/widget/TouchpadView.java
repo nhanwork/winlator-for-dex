@@ -44,6 +44,8 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
     private int edgePushCount = 0;
     private PointerCaptureListener pointerCaptureListener;
     private final float[] xform = XForm.getInstance();
+    private int outerWidth = 1;
+    private int outerHeight = 1;
 
     public interface PointerCaptureListener {
         void onPointerCaptureChange(boolean hasCapture);
@@ -132,6 +134,8 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
     }
 
     private void updateXform(int outerWidth, int outerHeight, int innerWidth, int innerHeight) {
+        this.outerWidth = Math.max(1, outerWidth);
+        this.outerHeight = Math.max(1, outerHeight);
         ViewTransformation viewTransformation = new ViewTransformation();
         viewTransformation.update(outerWidth, outerHeight, innerWidth, innerHeight);
 
@@ -443,8 +447,18 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
                     break;
                 case MotionEvent.ACTION_HOVER_MOVE:
                 case MotionEvent.ACTION_MOVE:
-                    float[] transformedPoint = XForm.transformPoint(xform, event.getX(), event.getY());
-                    xServer.injectPointerMove((int)transformedPoint[0], (int)transformedPoint[1]);
+                    float x = event.getX();
+                    float y = event.getY();
+                    if (xServer.getRenderer().isFullscreen()) {
+                        x = x * xServer.screenInfo.width / outerWidth;
+                        y = y * xServer.screenInfo.height / outerHeight;
+                    }
+                    else {
+                        float[] transformedPoint = XForm.transformPoint(xform, x, y);
+                        x = transformedPoint[0];
+                        y = transformedPoint[1];
+                    }
+                    xServer.injectPointerMove((int)x, (int)y);
                     handled = true;
                     break;
                 case MotionEvent.ACTION_SCROLL:

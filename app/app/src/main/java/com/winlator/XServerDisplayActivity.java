@@ -626,9 +626,9 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
         rootView.addView(xServerView);
 
         globalCursorSpeed = preferences.getFloat("cursor_speed", 1.0f);
-        capturePointerOnExternalMouse = preferences.getBoolean("capture_pointer_on_external_mouse", true);
+        capturePointerOnExternalMouse = preferences.getBoolean("capture_pointer_on_external_mouse", false);
         touchpadView = new TouchpadView(this, xServer, capturePointerOnExternalMouse);
-        touchpadView.setSensitivity(globalCursorSpeed * (dexMode ? DexUtils.getSystemPointerSpeedFactor(this) : 1.0f));
+        touchpadView.setSensitivity(globalCursorSpeed);
         touchpadView.setMoveCursorToTouchpoint(preferences.getBoolean("move_cursor_to_touchpoint", false));
         touchpadView.setFourFingersTapCallback(() -> {
             if (!drawerLayout.isDrawerOpen(GravityCompat.START)) drawerLayout.openDrawer(GravityCompat.START);

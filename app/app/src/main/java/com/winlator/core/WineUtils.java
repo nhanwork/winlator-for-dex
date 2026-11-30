@@ -1,6 +1,9 @@
 package com.winlator.core;
 
 import android.content.Context;
+import android.database.Cursor;
+import android.net.Uri;
+import android.provider.OpenableColumns;
 
 import com.winlator.container.Container;
 import com.winlator.container.Drive;
@@ -15,11 +18,89 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.io.File;
+import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.Locale;
 
 public abstract class WineUtils {
+    public static File copyExe(Context context, Container container, Uri uri) {
+        String name = getDisplayName(context, uri);
+        if (!isExeName(name)) return null;
+        name = StringUtils.clearReservedChars(name);
+        File directory = new File(container.getRootDir(), ".wine/drive_c/Program Files/DeX Apps");
+        if (!directory.isDirectory() && !directory.mkdirs()) return null;
+        File destination = new File(directory, name);
+        if (destination.exists()) destination.delete();
+
+        try (InputStream input = context.getContentResolver().openInputStream(uri);
+             OutputStream output = new FileOutputStream(destination)) {
+            if (input == null || !StreamUtils.copy(input, output)) return null;
+        }
+        catch (IOException e) {
+            return null;
+        }
+        FileUtils.chmod(destination, 0771);
+        return destination;
+    }
+
+    private static String getDisplayName(Context context, Uri uri) {
+        try (Cursor cursor = context.getContentResolver().query(uri, new String[]{OpenableColumns.DISPLAY_NAME}, null, null, null)) {
+            if (cursor != null && cursor.moveToFirst()) {
+                int index = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME);
+                if (index >= 0) return cursor.getString(index);
+            }
+        }
+        catch (Exception ignored) {}
+        return null;
+    }
+
+    static boolean isExeName(String name) {
+        return name != null && name.toLowerCase(Locale.ENGLISH).endsWith(".exe");
+    }
+
+    public static File createShortcut(Container container, String name, String targetPath) {
+        return writeShortcut(new File(container.getUserDir(), "Desktop"), name, targetPath);
+    }
+
+    static File writeShortcut(File desktopDir, String name, String targetPath) {
+        if (!desktopDir.isDirectory() && !desktopDir.mkdirs()) return null;
+        name = StringUtils.clearReservedChars(name);
+        if (name.isEmpty()) name = "Shortcut";
+        File shortcut = new File(desktopDir, name + ".desktop");
+        if (shortcut.exists()) return shortcut;
+        String content = "[Desktop Entry]\nType=Application\nName=" + name + "\nExec=wine \"" + targetPath.replace("\"", "") + "\"\n";
+        return FileUtils.writeString(shortcut, content) ? shortcut : null;
+    }
+
+    public static void createUninstallShortcut(Container container) {
+        writeShortcut(new File(container.getUserDir(), "Desktop"), "Uninstall Apps", "C:\\windows\\system32\\appwiz.cpl");
+    }
+
+    public static int createShortcutsFromStartMenu(Container container, long since) {
+        ArrayList<File> links = new ArrayList<>();
+        collectShortcutFiles(container.getStartMenuDir(), since, links);
+        collectShortcutFiles(new File(container.getUserDir(), "Start Menu"), since, links);
+        int created = 0;
+        for (File link : links) {
+            File shortcut = writeShortcut(new File(container.getUserDir(), "Desktop"), FileUtils.getBasename(link.getPath()), unixToDOSPath(link.getPath(), container));
+            if (shortcut != null) created++;
+        }
+        return created;
+    }
+
+    static void collectShortcutFiles(File directory, long since, ArrayList<File> output) {
+        File[] files = directory.listFiles();
+        if (files == null) return;
+        for (File file : files) {
+            if (file.isDirectory()) collectShortcutFiles(file, since, output);
+            else if (file.getName().toLowerCase(Locale.ENGLISH).endsWith(".lnk") && file.lastModified() >= since) output.add(file);
+        }
+    }
+
     public static void createDosdevicesSymlinks(Container container, boolean addDriveCDRom) {
         File rootDir = container.getRootDir();
         String dosdevicesPath = (new File(rootDir, ".wine/dosdevices")).getPath();

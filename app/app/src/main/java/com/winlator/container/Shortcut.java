@@ -4,7 +4,6 @@ import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 
 import com.winlator.core.FileUtils;
-import com.winlator.core.StringUtils;
 import com.winlator.core.WineUtils;
 
 import org.json.JSONException;
@@ -81,13 +80,34 @@ public class Shortcut {
             this.iconFile = iconFile;
             this.wmClass = wmClass;
 
-            String path = !execArgs.isEmpty() ? StringUtils.unescapeDOSPath(execArgs.substring(execArgs.lastIndexOf("wine ") + 4)) : "";
-            index = path.indexOf("start.exe ");
-            if (index != -1) path = path.substring(index+10);
-
-            this.path = path;
+            this.path = parseExecPath(execArgs);
             Container.checkObsoleteOrMissingProperties(extraData);
         }
+    }
+
+    static String parseExecPath(String execArgs) {
+        if (execArgs == null || execArgs.isEmpty()) return "";
+        int wineIndex = execArgs.lastIndexOf("wine ");
+        String value = wineIndex == -1 ? execArgs.trim() : execArgs.substring(wineIndex + 5).trim();
+        if (value.startsWith("start.exe ")) value = value.substring(10).trim();
+
+        int position = 0;
+        while (position < value.length()) {
+            while (position < value.length() && Character.isWhitespace(value.charAt(position))) position++;
+            if (position >= value.length()) break;
+            if (value.charAt(position) == '"') {
+                int end = value.indexOf('"', position + 1);
+                String token = end == -1 ? value.substring(position + 1) : value.substring(position + 1, end);
+                if (!token.isEmpty()) return token;
+                position = end == -1 ? value.length() : end + 1;
+            }
+            else {
+                int end = position;
+                while (end < value.length() && !Character.isWhitespace(value.charAt(end))) end++;
+                return value.substring(position, end);
+            }
+        }
+        return "";
     }
 
     public String getExtra(String name) {

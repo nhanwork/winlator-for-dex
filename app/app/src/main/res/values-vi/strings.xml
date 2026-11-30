@@ -65,6 +65,9 @@
     <string name="removing_container">Đang xóa máy...</string>
     <string name="duplicating_container">Đang nhân bản máy...</string>
     <string name="installing_system_files">Đang cài đặt file hệ thống...</string>
+    <string name="install_exe">Cài EXE</string>
+    <string name="installing_exe">Đang cài EXE...</string>
+    <string name="invalid_exe_file">Chọn file .exe hợp lệ</string>
     <string name="updating_system_files">Đang cập nhật file hệ thống...</string>
     <string name="starting_up">Đang khởi động...</string>
     <string name="unable_to_install_system_files">Không cài được file hệ thống</string>

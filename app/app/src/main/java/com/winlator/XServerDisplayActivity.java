@@ -438,6 +438,11 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
         if (environment != null) environment.stopEnvironmentComponents();
 
         Intent intent = getIntent();
+        long installStartedAt = intent.getLongExtra("install_started_at", 0);
+        if (installStartedAt > 0 && container != null) {
+            WineUtils.createShortcutsFromStartMenu(container, installStartedAt);
+            WineUtils.createUninstallShortcut(container);
+        }
         if (intent.hasExtra("exec_path")) {
             AppUtils.RestartApplicationOptions options = new AppUtils.RestartApplicationOptions();
             options.containerId = container.id;
@@ -478,6 +483,7 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
         }
 
         WineStartMenuCreator.create(this, container);
+        WineUtils.createUninstallShortcut(container);
         WineUtils.createDosdevicesSymlinks(container, true);
 
         String startupSelection = String.valueOf(container.getStartupSelection());

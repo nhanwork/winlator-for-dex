@@ -30,11 +30,15 @@ import com.winlator.container.Container;
 import com.winlator.container.ContainerManager;
 import com.winlator.contentdialog.ContentDialog;
 import com.winlator.contentdialog.StorageInfoDialog;
+import com.winlator.core.AppUtils;
 import com.winlator.core.PreloaderDialog;
+import com.winlator.core.WineUtils;
 import com.winlator.xenvironment.RootFS;
 
+import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.Executors;
 
 public class ContainersFragment extends Fragment {
     private RecyclerView recyclerView;
@@ -149,6 +153,9 @@ public class ContainersFragment extends Fragment {
                     case R.id.menu_item_file_manager:
                         activity.showFragment(new ContainerFileManagerFragment(container.id));
                         break;
+                    case R.id.menu_item_install_exe:
+                        installExe(activity, container);
+                        break;
                     case R.id.menu_item_edit:
                         activity.showFragment(new ContainerDetailFragment(container.id));
                         break;
@@ -177,6 +184,32 @@ public class ContainersFragment extends Fragment {
                 return true;
             });
             listItemMenu.show();
+        }
+
+        private void installExe(MainActivity activity, Container container) {
+            activity.setOpenFileCallback((uri) -> {
+                preloaderDialog.show(R.string.installing_exe);
+                Executors.newSingleThreadExecutor().execute(() -> {
+                    File exe = WineUtils.copyExe(activity, container, uri);
+                    activity.runOnUiThread(() -> {
+                        preloaderDialog.close();
+                        if (exe == null) {
+                            AppUtils.showToast(activity, R.string.invalid_exe_file);
+                            return;
+                        }
+                        Intent intent = new Intent(activity, XServerDisplayActivity.class);
+                        intent.putExtra("container_id", container.id);
+                        intent.putExtra("exec_path", exe.getPath());
+                        intent.putExtra("install_started_at", System.currentTimeMillis());
+                        activity.startActivity(intent);
+                    });
+                });
+            });
+            Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+            intent.addCategory(Intent.CATEGORY_OPENABLE);
+            intent.setType("application/vnd.microsoft.portable-executable");
+            intent.putExtra(Intent.EXTRA_MIME_TYPES, new String[]{"application/vnd.microsoft.portable-executable", "application/octet-stream"});
+            activity.startActivityForResult(intent, MainActivity.OPEN_FILE_REQUEST_CODE);
         }
 
         private void runContainer(Container container) {

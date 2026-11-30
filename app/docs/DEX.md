@@ -70,7 +70,7 @@ Output: `app/app/build/outputs/apk/debug/app-debug.apk` when run from the
 repository root. The package is `com.winlator.dex`; native renderers and bundled
 Wine drivers use the independent runtime rootfs `/data/data/com.winlator.dex/r`.
 
-## Upstream
+## Repository
 
-Based on [brunodev85/winlator-app](https://github.com/brunodev85/winlator-app).
-This repository is a standalone DeX-only fork.
+Standalone DeX variant in [nhanwork/winlator-for-dex](https://github.com/nhanwork/winlator-for-dex).
+No upstream app repository or package is required at runtime.

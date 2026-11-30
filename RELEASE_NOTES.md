@@ -1,16 +1,21 @@
-# Winlator DeX v0.1.2
+# Winlator DeX v0.1.3
 
-DeX UI/UX cleanup after runtime verification.
+Standalone DeX variant release. Versioning now starts over for this variant.
 
-## Install
+## Install — uninstall old DeX build first
 
-1. Download `winlator-dex-v0.1.2.apk` below.
-2. Install as `com.winlator.dex`; upstream `com.winlator` can remain installed.
-3. Open on Samsung DeX or an external display. Start a container; no floating buttons cover the render.
+1. Uninstall any installed `com.winlator.dex` 0.1.0–0.1.2 build.
+2. Download `winlator-dex-v0.1.3.apk` below.
+3. Install as `com.winlator.dex`. The standard `com.winlator` package can remain installed.
+4. Open on Samsung DeX or an external display, extract system files, then create a container.
 
-- `versionCode`: 37
-- `versionName`: 0.1.2
-- Build ID: `v0.1.2-independent`
+Why uninstall first: old DeX builds used `versionCode` 35–37 inherited from the
+upstream app. This build restarts at `versionCode` 4, so Android treats it as an
+older version and will not update over them.
+
+- `versionCode`: 4
+- `versionName`: 0.1.3
+- Build ID: `v0.1.3-independent`
 - ABI: `arm64-v8a`
 
 ## UI changes
@@ -25,11 +30,16 @@ DeX UI/UX cleanup after runtime verification.
 - Creating a new container no longer auto-creates an `Uninstall Apps` shortcut.
 - Uninstall shortcut is created only after an EXE installation, together with new Start Menu shortcuts.
 
-## Included from v0.1.1
+## Standalone variant
+
+- Package, native renderers, Box64, Wine rootfs, guest assets and component downloads all come from `nhanwork/winlator-for-dex`.
+- Input controls, installable components and Wine addons are fetched from this repository, not the upstream app repository.
+- README and DeX guides describe this build as an independent variant.
+
+## Included from v0.1.1/v0.1.2
 
 - Runtime fix for Wine esync `shm_open: Invalid argument` on the independent package path.
 - Rootfs version 25 with fixed-length guest path alias.
-- Independent package and runtime paths across native renderers, Box64, Wine rootfs and graphics drivers.
 - Smooth DeX mouse/keyboard routing with middle-click and horizontal scrolling.
 - Two-way plain-text clipboard sync between Android and Wine.
 - Container menu action to choose and install an EXE; new Start Menu links become desktop shortcuts after installation.
@@ -37,8 +47,7 @@ DeX UI/UX cleanup after runtime verification.
 
 ## Verification in this release
 
-- Independent source/path guard passes, including checks for floating overlays and fresh-container shortcuts.
-- Bundled guest archives pass stale-path verification and fixed-length SHM prefix check.
+- Independent source/path guard passes, including fixed-length SHM prefix, no floating overlays, no fresh-container shortcut and no upstream asset URLs.
 - Gradle unit tests and debug APK build run in GitHub Actions.
 - APK package and version are checked before release upload.
 

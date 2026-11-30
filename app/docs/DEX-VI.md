@@ -70,7 +70,7 @@ APK nằm ở `app/app/build/outputs/apk/debug/app-debug.apk` nếu chạy từ 
 repo. Package là `com.winlator.dex`; renderer native và driver Wine dùng chung
 rootfs độc lập `/data/data/com.winlator.dex/r`.
 
-## Liên quan bản gốc
+## Kho source
 
-Dựa trên [brunodev85/winlator-app](https://github.com/brunodev85/winlator-app).
-Repo này là bản DeX độc lập, không còn submodule hay phụ thuộc runtime package gốc.
+Biến thể DeX độc lập nằm tại [nhanwork/winlator-for-dex](https://github.com/nhanwork/winlator-for-dex).
+Không cần repo hay package gốc lúc chạy.

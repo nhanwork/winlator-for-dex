@@ -4,8 +4,8 @@
 
 # Winlator DeX
 
-DeX-only build of Winlator for Samsung DeX / Android desktop mode.
-Office-first: absolute mouse, no pointer trap, Vietnamese UI included.
+Independent DeX-only build of Winlator, maintained in this repository as a
+separate variant rather than a downstream build of the upstream app.
 
 - Requires Samsung DeX or an external display (exits on phones)
 - No game mode, no relative mouse, no logs console, no gamepad/touch-profile UI
@@ -15,7 +15,7 @@ Office-first: absolute mouse, no pointer trap, Vietnamese UI included.
 - Vietnamese locale (`Tiếng Việt`) with English fallback
 
 Docs: [English](docs/DEX.md) · [Tiếng Việt](docs/DEX-VI.md)
-Release: [v0.1.2 notes](../../RELEASE_NOTES.md) · [Changelog](../../CHANGELOG.md)
+Release: [v0.1.3 notes](../../RELEASE_NOTES.md) · [Changelog](../../CHANGELOG.md)
 
 APK: see [Releases](https://github.com/nhanwork/winlator-for-dex/releases).
 Build locally with `cd app && ./gradlew assembleDebug`.
@@ -23,9 +23,11 @@ Build locally with `cd app && ./gradlew assembleDebug`.
 The Android package is `com.winlator.dex`. Native renderers, Box64, Wine
 rootfs and guest drivers use the same independent runtime path.
 
-## Upstream
+## Repository
 
-Based on [brunodev85/winlator-app](https://github.com/brunodev85/winlator-app).
+This is the standalone source of the DeX variant. Upstream Winlator is not a
+runtime dependency: package, native renderers, Box64, Wine rootfs, guest assets
+and component downloads all come from this repository.
 
 # Credits and Third-party apps
 

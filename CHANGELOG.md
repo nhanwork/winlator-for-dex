@@ -2,6 +2,20 @@
 
 All notable changes to Winlator DeX are documented here.
 
+## [0.1.3] - 2026-11-30
+
+Standalone variant release with restarted version numbering.
+
+### Changed
+
+- `versionCode` restarted at 4 and `versionName` is 0.1.3; older 0.1.0–0.1.2 builds must be uninstalled before installing this one.
+- Input control profiles, installable components and Wine addons are fetched from `nhanwork/winlator-for-dex` instead of the upstream app repository.
+- README and DeX guides now describe this build as an independent variant, not a downstream fork.
+
+### Fixed
+
+- CI guard rejects upstream asset URLs in addition to stale package paths.
+
 ## [0.1.2] - 2026-11-30
 
 DeX UI/UX cleanup after runtime verification.
@@ -94,6 +108,7 @@ First independent release built and published from `nhanwork/winlator-for-dex`.
 - APK is a debug-signed arm64-v8a build for DeX testing.
 - Runtime behavior still requires validation on the target Galaxy S25+/DeX device.
 
+[0.1.3]: https://github.com/nhanwork/winlator-for-dex/releases/tag/v0.1.3
 [0.1.2]: https://github.com/nhanwork/winlator-for-dex/releases/tag/v0.1.2
 [0.1.1]: https://github.com/nhanwork/winlator-for-dex/releases/tag/v0.1.1
 [0.1.0]: https://github.com/nhanwork/winlator-for-dex/releases/tag/v0.1.0

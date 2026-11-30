@@ -13,16 +13,17 @@
 
 # Winlator DeX
 
-DeX-only fork of Winlator for Samsung DeX / Android desktop mode.
-Office-first: absolute mouse, no pointer trap, Vietnamese UI included.
+Independent Winlator-style DeX variant for Samsung DeX / Android desktop mode.
+Maintained in this repository as a separate product, not a downstream build of
+the upstream app.
 
 ## Installation
 
 1. Download the latest APK from [Releases](https://github.com/nhanwork/winlator-for-dex/releases).
-2. Install as `com.winlator.dex`; upstream `com.winlator` can stay installed.
-3. Wait for system files extraction, then create a new container.
+2. Install as `com.winlator.dex`; the standard Winlator package can stay installed.
+3. If `com.winlator.dex` 0.1.0–0.1.2 is installed, uninstall it first: the new versionCode restarts at 4.
 
-Release details: [v0.1.2 notes](RELEASE_NOTES.md) · [Changelog](CHANGELOG.md)
+Release details: [v0.1.3 notes](RELEASE_NOTES.md) · [Changelog](CHANGELOG.md)
 
 Guides: [English](app/docs/DEX.md) · [Tiếng Việt](app/docs/DEX-VI.md).
 

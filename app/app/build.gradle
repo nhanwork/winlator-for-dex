@@ -11,6 +11,12 @@ android {
         targetSdkVersion 28
         versionCode 1
         versionName "0.1.0"
+
+        externalNativeBuild {
+            cmake {
+                arguments.add("-DAPP_PACKAGE_NAME=${android.defaultConfig.applicationId}")
+            }
+        }
     }
 
     buildTypes {
@@ -34,7 +40,6 @@ android {
         cmake {
             version '3.22.1'
             path 'src/main/cpp/CMakeLists.txt'
-            arguments.add("-DAPP_PACKAGE_NAME=${android.defaultConfig.applicationId}")
         }
     }
 }

@@ -14,7 +14,7 @@ thường, ứng dụng sẽ báo và tự thoát.
 - Trên DeX không tự giữ (capture) chuột ngoài — con trỏ chạy tuyệt đối
   như máy tính thật.
 - `Ctrl+Alt+G` mở menu; vuốt từ mép trái hoặc nhấn Back để mở sidebar trái.
-- Tốc độ chuột ăn theo tốc độ chuột của DeX trong Cài đặt hệ thống.
+- Mặc định không giữ (capture) chuột; con trỏ ảo bám 1:1 với chuột DeX khi fullscreen.
 - Hỗ trợ chuột giữa và cuộn ngang trong Wine.
 
 ## Sidebar trái
@@ -31,8 +31,9 @@ rồi copy về Android. Có thể tắt đồng bộ Android → Wine trong Cà
 
 ## Cài EXE và tạo lối tắt
 
-Menu container > **Cài EXE** mở bộ chọn file Android. App kiểm tra đuôi `.exe`,
-copy vào `C:\Program Files\DeX Apps` rồi chạy trong container đã chọn. Sau khi
+Menu container > **Cài EXE** mở bộ chọn file Android tại thư mục `Download`.
+Bộ lọc cho phép mọi file; đuôi `.exe` được kiểm tra rồi copy vào
+`C:\Program Files\DeX Apps` trước khi chạy trong container đã chọn. Sau khi
 Wine thoát, các `.lnk` mới trong Start Menu được tạo thành lối tắt desktop.
 `Uninstall Apps` mở `C:\windows\system32\appwiz.cpl`.
 

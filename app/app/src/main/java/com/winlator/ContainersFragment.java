@@ -5,6 +5,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.os.Build;
 import android.os.Bundle;
+import android.provider.DocumentsContract;
 import android.view.LayoutInflater;
 import android.view.Menu;
 import android.view.MenuInflater;
@@ -207,8 +208,9 @@ public class ContainersFragment extends Fragment {
             });
             Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
             intent.addCategory(Intent.CATEGORY_OPENABLE);
-            intent.setType("application/vnd.microsoft.portable-executable");
-            intent.putExtra(Intent.EXTRA_MIME_TYPES, new String[]{"application/vnd.microsoft.portable-executable", "application/octet-stream"});
+            intent.setType("*/*");
+            intent.putExtra(DocumentsContract.EXTRA_INITIAL_URI,
+                DocumentsContract.buildDocumentUri("com.android.externalstorage.documents", "primary:Download"));
             activity.startActivityForResult(intent, MainActivity.OPEN_FILE_REQUEST_CODE);
         }
 

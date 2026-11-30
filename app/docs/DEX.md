@@ -13,7 +13,7 @@ with a notice on phones.
 - No automatic pointer capture on DeX. The cursor moves absolutely.
 - `Ctrl+Alt+G` opens the menu; swipe from the left edge or press Back to open the left drawer.
 - The menu also has **Release mouse** for non-DeX captured-pointer sessions.
-- Cursor sensitivity follows the DeX system pointer speed.
+- Pointer capture is off by default on this build; the virtual cursor follows the DeX cursor 1:1 in fullscreen.
 - Middle-click and horizontal scrolling are forwarded to Wine.
 
 ## Left drawer
@@ -30,9 +30,9 @@ copied back to Android. You can turn Android-to-Wine sync off in Settings.
 
 ## Install EXE and shortcuts
 
-Container menu > **Install EXE** opens the Android document picker. The app
-validates the `.exe` filename, copies it to `C:\Program Files\DeX Apps`, and
-launches it inside the selected container. After the guest exits, new Start
+Container menu > **Install EXE** opens the Android document picker at `Download`.
+The filter allows all files; `.exe` filenames are validated and copied to
+`C:\Program Files\DeX Apps` before launching inside the selected container. After the guest exits, new Start
 Menu `.lnk` entries are turned into desktop shortcuts. `Uninstall Apps` opens
 `C:\windows\system32\appwiz.cpl`.
 

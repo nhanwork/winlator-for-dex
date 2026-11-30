@@ -29,6 +29,11 @@ if not re.search(r"applicationId\s+'com\.winlator\.dex'", build):
     errors.append("applicationId is not com.winlator.dex")
 if "-DAPP_PACKAGE_NAME=${android.defaultConfig.applicationId}" not in build:
     errors.append("CMake APP_PACKAGE_NAME is not wired to applicationId")
+if "versionCode 35" not in build or 'versionName "0.1.0"' not in build:
+    errors.append("release version metadata is stale")
+dex_utils = (ROOT / "app/app/src/main/java/com/winlator/core/DexUtils.java").read_text()
+if 'FORK_BUILD = "v0.1.0-independent"' not in dex_utils:
+    errors.append("release build ID is stale")
 manifest = (ROOT / "app/app/src/main/AndroidManifest.xml").read_text()
 if 'android:authorities="com.winlator.dex.FileProvider"' not in manifest:
     errors.append("FileProvider authority is stale")

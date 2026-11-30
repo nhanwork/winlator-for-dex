@@ -368,6 +368,7 @@
     <string name="dex_mode_enabled">DeX mode: absolute mouse, clipboard sync on</string>
     <string name="quick_actions">Quick actions</string>
     <string name="open_menu">Open menu</string>
+    <string name="paste">Paste</string>
     <string name="touchpad_help_pointer_capture_title">Release Mouse (DeX / external mouse)</string>
-    <string name="touchpad_help_pointer_capture_description">Push the mouse to a screen edge, tap the exit button, or press Ctrl+Alt+G</string>
+    <string name="touchpad_help_pointer_capture_description">Push the mouse to a screen edge, press Ctrl+Alt+G, or swipe from the left edge to open the menu</string>
 </resources>

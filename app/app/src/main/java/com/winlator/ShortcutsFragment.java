@@ -51,6 +51,7 @@ public class ShortcutsFragment extends BaseFileManagerFragment<Shortcut> {
     @Override
     public void onCreateOptionsMenu(Menu menu, MenuInflater menuInflater) {
         menuInflater.inflate(R.menu.shortcuts_menu, menu);
+        menu.findItem(R.id.menu_item_paste).setVisible(clipboard != null);
         refreshViewStyleMenuItem(menu.findItem(R.id.menu_item_view_style));
     }
 
@@ -94,13 +95,17 @@ public class ShortcutsFragment extends BaseFileManagerFragment<Shortcut> {
         }
 
         clipboard = new Clipboard(files, cutMode);
-        pasteButton.setVisibility(View.VISIBLE);
+        getActivity().invalidateOptionsMenu();
     }
 
     @Override
     public boolean onOptionsItemSelected(MenuItem menuItem) {
         int itemId = menuItem.getItemId();
-        if (itemId == R.id.menu_item_view_style) {
+        if (itemId == R.id.menu_item_paste) {
+            pasteFiles();
+            return true;
+        }
+        else if (itemId == R.id.menu_item_view_style) {
             setViewStyle(viewStyle == ViewStyle.GRID ? ViewStyle.LIST : ViewStyle.GRID);
             preferences.edit().putString("shortcuts_view_style", viewStyle.name()).apply();
             refreshViewStyleMenuItem(menuItem);

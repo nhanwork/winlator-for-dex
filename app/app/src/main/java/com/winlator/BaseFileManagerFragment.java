@@ -6,7 +6,6 @@ import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.MenuItem;
-import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
 
@@ -23,7 +22,6 @@ import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.winlator.container.ContainerManager;
 import com.winlator.core.AppUtils;
 import com.winlator.core.FileUtils;
@@ -39,7 +37,6 @@ public abstract class BaseFileManagerFragment<T> extends Fragment {
     protected PreloaderDialog preloaderDialog;
     protected RecyclerView recyclerView;
     protected TextView emptyTextView;
-    protected FloatingActionButton pasteButton;
     protected ViewStyle viewStyle = ViewStyle.GRID;
     protected boolean viewStyleNeedsUpdate = true;
     protected DividerItemDecoration itemDecoration;
@@ -76,9 +73,6 @@ public abstract class BaseFileManagerFragment<T> extends Fragment {
         View rootView = inflater.inflate(R.layout.base_file_manager_fragment, container, false);
         recyclerView = rootView.findViewById(R.id.RecyclerView);
         emptyTextView = rootView.findViewById(R.id.TVEmptyText);
-
-        pasteButton = rootView.findViewById(R.id.BTPaste);
-        pasteButton.setOnClickListener((v) -> pasteFiles());
 
         if (itemDecoration == null) {
             Context context = getContext();
@@ -196,7 +190,7 @@ public abstract class BaseFileManagerFragment<T> extends Fragment {
     public void clearClipboard() {
         if (clipboard != null) {
             clipboard = null;
-            pasteButton.setVisibility(View.GONE);
+            if (getActivity() != null) getActivity().invalidateOptionsMenu();
         }
     }
 

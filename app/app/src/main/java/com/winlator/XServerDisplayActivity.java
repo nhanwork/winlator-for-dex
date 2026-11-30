@@ -15,7 +15,6 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.widget.FrameLayout;
 import android.widget.ImageButton;
-import android.widget.LinearLayout;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -131,7 +130,6 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
     private boolean firstWindowMapped = false;
     private boolean dexMode = false;
     private ImageButton pointerExitButton;
-    private LinearLayout quickBar;
     private SharedPreferences preferences;
     private final WinHandler winHandler = new WinHandler(this);
     private float globalCursorSpeed = 1.0f;
@@ -163,7 +161,7 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
 
         drawerLayout = findViewById(R.id.DrawerLayout);
         drawerLayout.setOnApplyWindowInsetsListener((view, windowInsets) -> windowInsets.replaceSystemWindowInsets(0, 0, 0, 0));
-        drawerLayout.setDrawerLockMode(DrawerLayout.LOCK_MODE_LOCKED_CLOSED);
+        drawerLayout.setDrawerLockMode(DrawerLayout.LOCK_MODE_UNLOCKED);
 
         NavigationView navigationView = findViewById(R.id.NavigationView);
         ProcessHelper.removeAllDebugCallbacks();
@@ -382,6 +380,10 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
         final GLRenderer renderer = xServerView.getRenderer();
         touchpadView.releaseCapture();
         switch (item.getItemId()) {
+            case R.id.menu_item_release_mouse:
+                touchpadView.releaseCapture();
+                drawerLayout.closeDrawers();
+                break;
             case R.id.menu_item_keyboard:
                 AppUtils.showKeyboard(this);
                 drawerLayout.closeDrawers();
@@ -483,7 +485,6 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
         }
 
         WineStartMenuCreator.create(this, container);
-        WineUtils.createUninstallShortcut(container);
         WineUtils.createDosdevicesSymlinks(container, true);
 
         String startupSelection = String.valueOf(container.getStartupSelection());
@@ -660,7 +661,6 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
             if (!drawerLayout.isDrawerOpen(GravityCompat.START)) drawerLayout.openDrawer(GravityCompat.START);
         });
         rootView.addView(pointerExitButton);
-        setupQuickBar(rootView);
 
         inputControlsView = new InputControlsView(this);
         inputControlsView.setOverlayOpacity(preferences.getFloat("overlay_opacity", InputControlsView.DEFAULT_OVERLAY_OPACITY));
@@ -720,50 +720,6 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
         updateCursorVisibility();
 
         inputControlsView.invalidate();
-    }
-
-    private ImageButton makeQuickButton(int iconResId, int descResId, View.OnClickListener onClick) {
-        ImageButton button = new ImageButton(this);
-        button.setImageResource(iconResId);
-        button.setContentDescription(getString(descResId));
-        button.setBackgroundResource(android.R.drawable.btn_default);
-        button.setAlpha(0.75f);
-        button.setOnClickListener(onClick);
-        return button;
-    }
-
-    // Mouse-driven quick actions inside the container/shortcut session, no shortcut knowledge needed.
-    private void setupQuickBar(FrameLayout rootView) {
-        float density = getResources().getDisplayMetrics().density;
-        int margin = (int)(12 * density);
-
-        LinearLayout quickPanel = new LinearLayout(this);
-        quickPanel.setOrientation(LinearLayout.VERTICAL);
-        FrameLayout.LayoutParams panelParams = new FrameLayout.LayoutParams(FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT);
-        panelParams.gravity = android.view.Gravity.END | android.view.Gravity.TOP;
-        panelParams.setMargins(0, margin, margin, 0);
-        quickPanel.setLayoutParams(panelParams);
-
-        ImageButton quickToggle = makeQuickButton(R.drawable.icon_settings, R.string.quick_actions, (view) -> {
-            quickBar.setVisibility(quickBar.getVisibility() == View.VISIBLE ? View.GONE : View.VISIBLE);
-        });
-        quickPanel.addView(quickToggle);
-
-        quickBar = new LinearLayout(this);
-        quickBar.setOrientation(LinearLayout.VERTICAL);
-        quickBar.setVisibility(View.GONE);
-        LinearLayout.LayoutParams barItemParams = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-        barItemParams.topMargin = margin;
-        ImageButton keyboardButton = makeQuickButton(R.drawable.icon_keyboard, R.string.keyboard, (view) -> AppUtils.showKeyboard(this));
-        ImageButton releaseButton = makeQuickButton(R.drawable.icon_exit, R.string.release_pointer_capture, (view) -> touchpadView.releaseCapture());
-        ImageButton menuButton = makeQuickButton(R.drawable.icon_menu, R.string.open_menu, (view) -> {
-            if (!drawerLayout.isDrawerOpen(GravityCompat.START)) drawerLayout.openDrawer(GravityCompat.START);
-        });
-        quickBar.addView(keyboardButton, barItemParams);
-        quickBar.addView(releaseButton, barItemParams);
-        quickBar.addView(menuButton, barItemParams);
-        quickPanel.addView(quickBar);
-        rootView.addView(quickPanel);
     }
 
     // DeX-only build: office mode always, no game mode.

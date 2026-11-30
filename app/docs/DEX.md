@@ -11,13 +11,16 @@ with a notice on phones.
 ## Mouse
 
 - No automatic pointer capture on DeX. The cursor moves absolutely.
-- `Ctrl+Alt+G` opens the menu; Back and menu actions release capture on non-DeX desktop displays.
+- `Ctrl+Alt+G` opens the menu; swipe from the left edge or press Back to open the left drawer.
+- The menu also has **Release mouse** for non-DeX captured-pointer sessions.
 - Cursor sensitivity follows the DeX system pointer speed.
 - Middle-click and horizontal scrolling are forwarded to Wine.
 
-## Quick actions toolbar
+## Left drawer
 
-Top-right gear button expands: keyboard, release mouse, open menu.
+No floating buttons cover the render. Open the left drawer by swiping from the
+left edge, pressing Back, or `Ctrl+Alt+G`. It holds keyboard, release mouse,
+task manager, active windows, magnifier, screen effect, help and exit.
 
 ## Clipboard
 

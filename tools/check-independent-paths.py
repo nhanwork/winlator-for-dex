@@ -29,16 +29,25 @@ if not re.search(r"applicationId\s+'com\.winlator\.dex'", build):
     errors.append("applicationId is not com.winlator.dex")
 if "-DAPP_PACKAGE_NAME=${android.defaultConfig.applicationId}" not in build:
     errors.append("CMake APP_PACKAGE_NAME is not wired to applicationId")
-if "versionCode 36" not in build or 'versionName "0.1.1"' not in build:
+if "versionCode 37" not in build or 'versionName "0.1.2"' not in build:
     errors.append("release version metadata is stale")
 dex_utils = (ROOT / "app/app/src/main/java/com/winlator/core/DexUtils.java").read_text()
-if 'FORK_BUILD = "v0.1.1-independent"' not in dex_utils:
+if 'FORK_BUILD = "v0.1.2-independent"' not in dex_utils:
     errors.append("release build ID is stale")
 manifest = (ROOT / "app/app/src/main/AndroidManifest.xml").read_text()
 if 'android:authorities="com.winlator.dex.FileProvider"' not in manifest:
     errors.append("FileProvider authority is stale")
 if OLD_ROOT in (ROOT / "app/app/src/main/java/com/winlator/xenvironment/RootFS.java").read_text():
     errors.append("RootFS still uses the upstream rootfs path")
+
+display = (ROOT / "app/app/src/main/java/com/winlator/XServerDisplayActivity.java").read_text()
+if "setupQuickBar" in display or "LOCK_MODE_LOCKED_CLOSED" in display:
+    errors.append("container render still has floating quick actions or a locked drawer")
+if display.count("WineUtils.createUninstallShortcut(container)") != 1:
+    errors.append("uninstall shortcut must be created only after EXE installation")
+layout = (ROOT / "app/app/src/main/res/layout/base_file_manager_fragment.xml").read_text()
+if "BTPaste" in layout:
+    errors.append("paste floating action button still overlays the file manager")
 
 if errors:
     print("\n".join(errors), file=sys.stderr)

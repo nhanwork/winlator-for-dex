@@ -13,13 +13,15 @@ thường, ứng dụng sẽ báo và tự thoát.
 
 - Trên DeX không tự giữ (capture) chuột ngoài — con trỏ chạy tuyệt đối
   như máy tính thật.
-- `Ctrl+Alt+G` mở menu; phím Back và các mục menu thả capture ở màn hình desktop không-DeX.
+- `Ctrl+Alt+G` mở menu; vuốt từ mép trái hoặc nhấn Back để mở sidebar trái.
 - Tốc độ chuột ăn theo tốc độ chuột của DeX trong Cài đặt hệ thống.
 - Hỗ trợ chuột giữa và cuộn ngang trong Wine.
 
-## Thanh thao tác nhanh
+## Sidebar trái
 
-Nút bánh răng góc trên-phải bung ra: bàn phím, thả chuột, mở menu.
+Không còn nút nổi đè lên màn hình Wine. Vuốt từ mép trái, nhấn Back hoặc
+`Ctrl+Alt+G` để mở sidebar: bàn phím, thả chuột, task manager, cửa sổ đang mở,
+kính phóng, hiệu ứng màn hình, trợ giúp và thoát.
 
 ## Copy/paste
 

@@ -83,6 +83,7 @@ public class ContainerFileManagerFragment extends BaseFileManagerFragment<FileIn
     @Override
     public void onCreateOptionsMenu(Menu menu, MenuInflater menuInflater) {
         menuInflater.inflate(R.menu.container_file_manager_menu, menu);
+        menu.findItem(R.id.menu_item_paste).setVisible(clipboard != null);
         refreshViewStyleMenuItem(menu.findItem(R.id.menu_item_view_style));
     }
 
@@ -105,7 +106,7 @@ public class ContainerFileManagerFragment extends BaseFileManagerFragment<FileIn
     private void instantiateClipboard(FileInfo file, boolean cutMode) {
         clearClipboard();
         clipboard = new Clipboard(new File[]{new File(file.path)}, cutMode);
-        pasteButton.setVisibility(View.VISIBLE);
+        getActivity().invalidateOptionsMenu();
     }
 
     private void addFavorite(FileInfo file) {
@@ -141,6 +142,9 @@ public class ContainerFileManagerFragment extends BaseFileManagerFragment<FileIn
             case R.id.menu_item_home:
                 folderStack.clear();
                 refreshContent();
+                return true;
+            case R.id.menu_item_paste:
+                pasteFiles();
                 return true;
             case R.id.menu_item_view_style:
                 setViewStyle(viewStyle == ViewStyle.GRID ? ViewStyle.LIST : ViewStyle.GRID);

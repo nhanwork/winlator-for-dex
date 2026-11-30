@@ -48,8 +48,9 @@
     <string name="dex_only_build">Bản này yêu cầu Samsung DeX hoặc màn hình ngoài</string>
     <string name="quick_actions">Thao tác nhanh</string>
     <string name="open_menu">Mở menu</string>
+    <string name="paste">Dán</string>
     <string name="touchpad_help_pointer_capture_title">Thả chuột (DeX / chuột ngoài)</string>
-    <string name="touchpad_help_pointer_capture_description">Đẩy chuột ra ria màn hình, chạm nút thoát, hoặc nhấn Ctrl+Alt+G</string>
+    <string name="touchpad_help_pointer_capture_description">Đẩy chuột ra ria màn hình, nhấn Ctrl+Alt+G, hoặc vuốt từ mép trái để mở menu</string>
     <string name="touchpad_help_mouse_left_click_title">Chuột trái</string>
     <string name="touchpad_help_mouse_left_click_description">Chạm nhanh một ngón</string>
     <string name="touchpad_help_mouse_right_click_title">Chuột phải</string>

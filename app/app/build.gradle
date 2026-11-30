@@ -34,7 +34,7 @@ android {
         cmake {
             version '3.22.1'
             path 'src/main/cpp/CMakeLists.txt'
-            arguments "-DAPP_PACKAGE_NAME=${android.defaultConfig.applicationId}"
+            arguments.add("-DAPP_PACKAGE_NAME=${android.defaultConfig.applicationId}")
         }
     }
 }

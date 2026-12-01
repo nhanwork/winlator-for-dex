@@ -23,7 +23,7 @@ the upstream app.
 2. Install as `com.winlator.dex`; the standard Winlator package can stay installed.
 3. If `com.winlator.dex` 0.1.0–0.1.2 is installed, uninstall it first: the new versionCode restarts at 4.
 
-Release details: [v0.1.4 notes](RELEASE_NOTES.md) · [Changelog](CHANGELOG.md)
+Release details: [v0.1.5 notes](RELEASE_NOTES.md) · [Changelog](CHANGELOG.md)
 
 Guides: [English](app/docs/DEX.md) · [Tiếng Việt](app/docs/DEX-VI.md).
 

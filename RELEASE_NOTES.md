@@ -8,10 +8,14 @@ DeX pointer and EXE picker refinements.
 2. Download `winlator-dex-v0.1.4.apk` below and install as `com.winlator.dex`.
 3. The standard `com.winlator` package can remain installed.
 
-- `versionCode`: 5
+- `versionCode`: 6 (fixed build; installs over the first 0.1.4)
 - `versionName`: 0.1.4
 - Build ID: `v0.1.4-independent`
 - ABI: `arm64-v8a`
+
+## Fixed in the re-published 0.1.4 build
+
+- Creating a container no longer crash-loops the app: the config is written before pattern extraction, and the list skips/cleans interrupted container dirs.
 
 ## Mouse
 

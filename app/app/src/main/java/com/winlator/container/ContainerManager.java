@@ -48,20 +48,29 @@ public class ContainerManager {
             File[] files = homeDir.listFiles();
             if (files != null) {
                 for (File file : files) {
-                    if (file.isDirectory()) {
-                        if (file.getName().startsWith(RootFS.USER+"-")) {
+                    if (file.isDirectory() && file.getName().startsWith(RootFS.USER+"-")) {
+                        try {
                             Container container = new Container(Integer.parseInt(file.getName().replace(RootFS.USER+"-", "")));
                             container.setRootDir(new File(homeDir, RootFS.USER+"-"+container.id));
-                            JSONObject data = new JSONObject(FileUtils.readString(container.getConfigFile()));
+                            File configFile = container.getConfigFile();
+                            if (!configFile.isFile()) {
+                                // Leftover from an interrupted creation; drop it so one bad dir can't crash the list.
+                                FileUtils.delete(file);
+                                continue;
+                            }
+                            JSONObject data = new JSONObject(FileUtils.readString(configFile));
                             container.loadData(data);
                             containers.add(container);
                             maxContainerId = Math.max(maxContainerId, container.id);
+                        }
+                        catch (Exception ignored) {
+                            // Skip a single unreadable container instead of crashing startup.
                         }
                     }
                 }
             }
         }
-        catch (JSONException e) {}
+        catch (Exception ignored) {}
     }
 
     public void activateContainer(Container container) {
@@ -106,6 +115,7 @@ public class ContainerManager {
             Container container = new Container(id);
             container.setRootDir(containerDir);
             container.loadData(data);
+            container.saveData();
 
             boolean isMainWineVersion = !data.has("wineVersion") || WineInfo.isMainWineVersion(data.getString("wineVersion"));
             if (!isMainWineVersion) container.setWineVersion(data.getString("wineVersion"));

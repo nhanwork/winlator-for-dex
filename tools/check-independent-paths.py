@@ -31,7 +31,7 @@ if not re.search(r"applicationId\s+'com\.winlator\.dex'", build):
     errors.append("applicationId is not com.winlator.dex")
 if "-DAPP_PACKAGE_NAME=${android.defaultConfig.applicationId}" not in build:
     errors.append("CMake APP_PACKAGE_NAME is not wired to applicationId")
-if "versionCode 5" not in build or 'versionName "0.1.4"' not in build:
+if "versionCode 6" not in build or 'versionName "0.1.4"' not in build:
     errors.append("release version metadata is stale")
 dex_utils = (ROOT / "app/app/src/main/java/com/winlator/core/DexUtils.java").read_text()
 if 'FORK_BUILD = "v0.1.4-independent"' not in dex_utils:
@@ -57,6 +57,11 @@ if 'intent.setType("*/*")' not in containers_fragment or "EXTRA_INITIAL_URI" not
 touchpad = (ROOT / "app/app/src/main/java/com/winlator/widget/TouchpadView.java").read_text()
 if "x * xServer.screenInfo.width / outerWidth" not in touchpad:
     errors.append("DeX mouse mapping does not follow display pixels")
+manager = (ROOT / "app/app/src/main/java/com/winlator/container/ContainerManager.java").read_text()
+if "if (!configFile.isFile())" not in manager:
+    errors.append("container list does not skip interrupted container dirs")
+if manager.count("container.saveData();") < 1:
+    errors.append("container config is not saved before pattern extraction")
 layout = (ROOT / "app/app/src/main/res/layout/base_file_manager_fragment.xml").read_text()
 if "BTPaste" in layout:
     errors.append("paste floating action button still overlays the file manager")

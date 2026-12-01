@@ -107,6 +107,7 @@ public class GuestProgramLauncherComponent extends EnvironmentComponent {
 
         File shmDir = new File(rootDir, "/tmp/shm");
         if (!shmDir.isDirectory()) shmDir.mkdirs();
+        linkNativeSystemLib(rootDir, "libEGL.so.1", "/system/lib64/libEGL.so");
 
         String command = rootDir+"/usr/local/bin/box64 "+guestExecutable;
         DexUtils.appendMarker(environment.getContext(), "guest exec: "+guestExecutable);
@@ -118,6 +119,16 @@ public class GuestProgramLauncherComponent extends EnvironmentComponent {
             DexUtils.appendMarker(environment.getContext(), "guest terminated status="+status);
             if (terminationCallback != null) terminationCallback.call(status);
         });
+    }
+
+    // Box64 loads native bionic EGL by its versioned soname, which the guest rootfs lacks.
+    private void linkNativeSystemLib(File rootDir, String name, String target) {
+        try {
+            if (!new File(target).isFile()) return;
+            File link = new File(new File(rootDir, "/usr/lib"), name);
+            if (!link.exists()) FileUtils.symlink(target, link.getPath());
+        }
+        catch (Exception ignored) {}
     }
 
     private void extractBox64File() {

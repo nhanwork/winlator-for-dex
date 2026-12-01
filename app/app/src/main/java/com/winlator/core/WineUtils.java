@@ -67,17 +67,39 @@ public abstract class WineUtils {
     }
 
     static File writeShortcut(File desktopDir, String name, String targetPath) {
+        return writeShortcut(desktopDir, name, targetPath, null);
+    }
+
+    static File writeShortcut(File desktopDir, String name, String targetPath, Container container) {
         if (!desktopDir.isDirectory() && !desktopDir.mkdirs()) return null;
         name = StringUtils.clearReservedChars(name);
         if (name.isEmpty()) name = "Shortcut";
         File shortcut = new File(desktopDir, name + ".desktop");
         if (shortcut.exists()) return shortcut;
-        String content = "[Desktop Entry]\nType=Application\nName=" + name + "\nExec=wine \"" + targetPath.replace("\"", "") + "\"\n";
-        return FileUtils.writeString(shortcut, content) ? shortcut : null;
+        StringBuilder content = new StringBuilder("[Desktop Entry]\nType=Application\nName=" + name + "\nExec=wine \"" + targetPath.replace("\"", "") + "\"\n");
+        if (container != null) {
+            // Snapshot the VM configuration so the shortcut keeps working even if the container is retuned later.
+            content.append("[Extra Data]\n");
+            appendExtra(content, "graphicsDriver", container.getGraphicsDriver());
+            appendExtra(content, "audioDriver", container.getAudioDriver());
+            appendExtra(content, "dxwrapper", container.getDXWrapper());
+            appendExtra(content, "wincomponents", container.getWinComponents());
+            appendExtra(content, "dxwrapperConfig", container.getDXWrapperConfig());
+            appendExtra(content, "graphicsDriverConfig", container.getGraphicsDriverConfig());
+            appendExtra(content, "audioDriverConfig", container.getAudioDriverConfig());
+            appendExtra(content, "screenSize", container.getScreenSize());
+            appendExtra(content, "box64Preset", container.getBox64Preset());
+            appendExtra(content, "envVars", container.getEnvVars());
+        }
+        return FileUtils.writeString(shortcut, content.toString()) ? shortcut : null;
+    }
+
+    private static void appendExtra(StringBuilder content, String key, String value) {
+        if (value != null && !value.isEmpty()) content.append(key).append("=").append(value.replace("\n", " ")).append("\n");
     }
 
     public static void createUninstallShortcut(Container container) {
-        writeShortcut(new File(container.getUserDir(), "Desktop"), "Uninstall Apps", "C:\\windows\\system32\\appwiz.cpl");
+        writeShortcut(new File(container.getUserDir(), "Desktop"), "Uninstall Apps", "C:\\windows\\system32\\appwiz.cpl", container);
     }
 
     public static int createShortcutsFromStartMenu(Container container, long since) {
@@ -86,7 +108,7 @@ public abstract class WineUtils {
         collectShortcutFiles(new File(container.getUserDir(), "Start Menu"), since, links);
         int created = 0;
         for (File link : links) {
-            File shortcut = writeShortcut(new File(container.getUserDir(), "Desktop"), FileUtils.getBasename(link.getPath()), unixToDOSPath(link.getPath(), container));
+            File shortcut = writeShortcut(new File(container.getUserDir(), "Desktop"), FileUtils.getBasename(link.getPath()), unixToDOSPath(link.getPath(), container), container);
             if (shortcut != null) created++;
         }
         return created;
@@ -345,7 +367,7 @@ public abstract class WineUtils {
             }
         }
 
-        if (!dosPath.startsWith("\\")) dosPath += "\\";
+        if (!dosPath.startsWith("\\")) dosPath = "\\" + dosPath;
         dosPath = driveLetter+StringUtils.removeEndSlash(dosPath);
         if (dosPath.equals(driveLetter)) dosPath += "\\";
         return dosPath;

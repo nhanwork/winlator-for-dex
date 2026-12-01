@@ -128,6 +128,7 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
     private ClipboardManager.OnPrimaryClipChangedListener primaryClipListener;
     private String lastPushedClip = "";
     private boolean firstWindowMapped = false;
+    private boolean shortcutWindowFocused = false;
     private boolean dexMode = false;
     private ImageButton pointerExitButton;
     private SharedPreferences preferences;
@@ -269,6 +270,14 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
                 if (flags[1] && window.attributes.isViewable() && window.isDesktopWindow()) {
                     window.attributes.setViewable(false);
                     if (window.attributes.isEnabled()) window.disableAllDescendants();
+                }
+
+                // Launched from a shortcut/EXE: focus the app window instead of leaving the desktop up.
+                if (flags[1] && !shortcutWindowFocused && window.isRenderable() && !window.isDesktopWindow() && !window.getClassName().isEmpty()) {
+                    shortcutWindowFocused = true;
+                    final String wmClass = window.getClassName();
+                    final long handle = window.getHandle();
+                    AppUtils.runDelayed(() -> winHandler.bringToFront(wmClass, handle), 500);
                 }
 
                 if (win32AppWorkarounds != null) win32AppWorkarounds.applyWindowWorkarounds(window);

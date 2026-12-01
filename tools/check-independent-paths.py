@@ -31,10 +31,10 @@ if not re.search(r"applicationId\s+'com\.winlator\.dex'", build):
     errors.append("applicationId is not com.winlator.dex")
 if "-DAPP_PACKAGE_NAME=${android.defaultConfig.applicationId}" not in build:
     errors.append("CMake APP_PACKAGE_NAME is not wired to applicationId")
-if "versionCode 8" not in build or 'versionName "0.1.4"' not in build:
+if "versionCode 9" not in build or 'versionName "0.1.5"' not in build:
     errors.append("release version metadata is stale")
 dex_utils = (ROOT / "app/app/src/main/java/com/winlator/core/DexUtils.java").read_text()
-if 'FORK_BUILD = "v0.1.4-independent"' not in dex_utils:
+if 'FORK_BUILD = "v0.1.5-independent"' not in dex_utils:
     errors.append("release build ID is stale")
 manifest = (ROOT / "app/app/src/main/AndroidManifest.xml").read_text()
 if 'android:authorities="com.winlator.dex.FileProvider"' not in manifest:
@@ -67,6 +67,16 @@ if "if (dexMode && !renderer.isFullscreen())" not in display:
 xserver = (ROOT / "app/app/src/main/java/com/winlator/xserver/XServer.java").read_text()
 if xserver.count("renderer.xServerView.requestRender()") < 2:
     errors.append("guest cursor does not repaint on every pointer move")
+launcher = (ROOT / "app/app/src/main/java/com/winlator/xenvironment/components/GuestProgramLauncherComponent.java").read_text()
+if 'linkNativeSystemLib(rootDir, "libEGL.so.1"' not in launcher:
+    errors.append("native EGL symlink for Box64 is missing")
+wine_utils = (ROOT / "app/app/src/main/java/com/winlator/core/WineUtils.java").read_text()
+if "[Extra Data]" not in wine_utils:
+    errors.append("desktop shortcuts do not snapshot container config")
+if 'dosPath = "\\\\" + dosPath' not in wine_utils:
+    errors.append("unixToDOSPath still appends instead of prepending the separator")
+if "shortcutWindowFocused" not in display:
+    errors.append("shortcut launches do not focus the app window")
 layout = (ROOT / "app/app/src/main/res/layout/base_file_manager_fragment.xml").read_text()
 if "BTPaste" in layout:
     errors.append("paste floating action button still overlays the file manager")

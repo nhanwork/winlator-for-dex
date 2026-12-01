@@ -2,6 +2,15 @@
 
 All notable changes to Winlator DeX are documented here.
 
+## [0.1.5] - 2026-12-01
+
+### Fixed
+
+- Desktop shortcuts now snapshot the VM configuration (graphics/audio drivers, DX wrapper, screen size, Box64 preset, environment variables) at creation time, so they keep working even if the container is retuned later.
+- Fixed `unixToDOSPath` prepending the drive-relative separator: EXE paths on mapped drives (D:/E:) no longer resolve to a broken target that dropped back to the desktop shell.
+- Shortcut/EXE launches now bring the app window to the foreground instead of leaving the desktop up.
+- Guest startup links the device's native `libEGL.so.1` into the rootfs, fixing Box64 `Error initializing native libEGL.so.1` and Wine `wgl:egl_init` failures.
+
 ## [0.1.4] - 2026-11-30
 
 DeX pointer and EXE picker refinements.
@@ -122,6 +131,7 @@ First independent release built and published from `nhanwork/winlator-for-dex`.
 - APK is a debug-signed arm64-v8a build for DeX testing.
 - Runtime behavior still requires validation on the target Galaxy S25+/DeX device.
 
+[0.1.5]: https://github.com/nhanwork/winlator-for-dex/releases/tag/v0.1.5
 [0.1.4]: https://github.com/nhanwork/winlator-for-dex/releases/tag/v0.1.4
 [0.1.3]: https://github.com/nhanwork/winlator-for-dex/releases/tag/v0.1.3
 [0.1.2]: https://github.com/nhanwork/winlator-for-dex/releases/tag/v0.1.2

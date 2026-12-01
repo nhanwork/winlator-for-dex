@@ -1,46 +1,38 @@
-# Winlator DeX v0.1.4
+# Winlator DeX v0.1.5
 
-DeX pointer and EXE picker refinements.
+Shortcut config snapshot and native EGL fix.
 
 ## Install
 
-1. Uninstall any installed `com.winlator.dex` 0.1.0–0.1.3 build.
-2. Download `winlator-dex-v0.1.4.apk` below and install as `com.winlator.dex`.
+1. Uninstall any installed `com.winlator.dex` 0.1.0–0.1.4 build.
+2. Download `winlator-dex-v0.1.5.apk` below and install as `com.winlator.dex`.
 3. The standard `com.winlator` package can remain installed.
 
-- `versionCode`: 8 (third fixed build; installs over earlier 0.1.4 builds)
-- `versionName`: 0.1.4
-- Build ID: `v0.1.4-independent`
+- `versionCode`: 9
+- `versionName`: 0.1.5
+- Build ID: `v0.1.5-independent`
 - ABI: `arm64-v8a`
 
-## Fixed in the re-published 0.1.4 build
+## Fixed
 
-- Creating a container no longer crash-loops the app: the config is written before pattern extraction, and the list skips/cleans interrupted container dirs.
-- DeX now stretches the guest to fill the view by default, so the white Wine cursor tracks the black DeX cursor 1:1 and reaches every render edge.
-- The guest cursor now repaints on every pointer move instead of waiting for a scene change, removing the trailing lag behind the DeX cursor.
+- Desktop shortcuts now snapshot the VM configuration (graphics/audio drivers, DX wrapper and their configs, screen size, Box64 preset, environment variables) at creation time. Shortcuts keep working even if the container is retuned later; shortcuts created before this build keep falling back to the container's current values.
+- Fixed `unixToDOSPath` prepending the drive-relative separator: EXE paths on mapped drives (D:/E:) no longer resolve to a broken target that dropped back to the desktop shell.
+- Shortcut/EXE launches now bring the app window to the foreground instead of leaving the desktop up.
+- Guest startup links the device's native `libEGL.so.1` into the rootfs when present, fixing Box64 `Error initializing native libEGL.so.1` and Wine `wgl:egl_init ... Cannot dlopen` errors from the logs.
 
-## Mouse
+## Included from v0.1.4
 
-- Pointer capture is **off by default** in Settings and when a container starts.
-- In fullscreen, Wine cursor coordinates follow DeX pixel-for-pixel on each axis, so the virtual cursor tracks the physical one instead of lagging behind letterbox scaling.
-- Middle-click, horizontal scroll and the left drawer (edge swipe / Back / `Ctrl+Alt+G`) are unchanged.
-
-## EXE install
-
-- Container menu > Install EXE opens the Android document picker at `Download`.
-- The picker no longer filters by a MIME type that hides `.exe` files; any file can be browsed and `.exe` is validated after selection.
-
-## Included from v0.1.3
-
-- Standalone variant: package, native renderers, Box64, Wine rootfs, guest assets and component downloads all come from `nhanwork/winlator-for-dex`.
-- Left drawer instead of floating overlays; no auto shortcut when creating a fresh container.
+- Container creation crash-loop fix (config written before extraction, bad dirs skipped).
+- DeX fullscreen stretch by default so the Wine cursor tracks the DeX cursor 1:1 to every edge.
+- Guest cursor repaints on every pointer move.
+- Pointer capture off by default; EXE picker accepts `.exe` and starts in `Download`.
+- Left drawer instead of floating overlays; no auto shortcut on fresh containers.
 - Runtime fix for Wine esync `shm_open: Invalid argument`.
-- Two-way plain-text clipboard sync between Android and Wine.
-- Vietnamese UI and English fallback.
+- Two-way plain-text clipboard sync; Vietnamese UI.
 
 ## Verification in this release
 
-- Independent source/path guard also checks the new mouse mapping, capture default and EXE picker.
+- Independent source/path guard also checks the shortcut snapshot and the EGL symlink hook.
 - Gradle unit tests and debug APK build run in GitHub Actions.
 - APK package and version are verified before release upload.
 

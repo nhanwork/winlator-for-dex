@@ -11,10 +11,9 @@ thường, ứng dụng sẽ báo và tự thoát.
 
 ## Chuột
 
-- Trên DeX không tự giữ (capture) chuột ngoài — con trỏ chạy tuyệt đối
-  như máy tính thật.
+- Không tự giữ (capture) chuột ngoài; guest giãn đầy khung hình nên hai con trỏ bám 1:1.
 - `Ctrl+Alt+G` mở menu; vuốt từ mép trái hoặc nhấn Back để mở sidebar trái.
-- Mặc định không giữ (capture) chuột; con trỏ ảo bám 1:1 với chuột DeX khi fullscreen.
+- Mặc định không giữ (capture) chuột; guest giãn đầy khung hình nên con trỏ ảo bám 1:1 với chuột DeX tới sát rìa.
 - Hỗ trợ chuột giữa và cuộn ngang trong Wine.
 
 ## Sidebar trái

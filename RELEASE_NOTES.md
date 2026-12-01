@@ -8,7 +8,7 @@ DeX pointer and EXE picker refinements.
 2. Download `winlator-dex-v0.1.4.apk` below and install as `com.winlator.dex`.
 3. The standard `com.winlator` package can remain installed.
 
-- `versionCode`: 6 (fixed build; installs over the first 0.1.4)
+- `versionCode`: 7 (second fixed build; installs over earlier 0.1.4 builds)
 - `versionName`: 0.1.4
 - Build ID: `v0.1.4-independent`
 - ABI: `arm64-v8a`
@@ -16,6 +16,7 @@ DeX pointer and EXE picker refinements.
 ## Fixed in the re-published 0.1.4 build
 
 - Creating a container no longer crash-loops the app: the config is written before pattern extraction, and the list skips/cleans interrupted container dirs.
+- DeX now stretches the guest to fill the view by default, so the white Wine cursor tracks the black DeX cursor 1:1 and reaches every render edge.
 
 ## Mouse
 

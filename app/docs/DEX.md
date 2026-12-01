@@ -10,10 +10,10 @@ with a notice on phones.
 
 ## Mouse
 
-- No automatic pointer capture on DeX. The cursor moves absolutely.
+- No automatic pointer capture on DeX; the guest stretches to fill the view so the cursors track 1:1.
 - `Ctrl+Alt+G` opens the menu; swipe from the left edge or press Back to open the left drawer.
 - The menu also has **Release mouse** for non-DeX captured-pointer sessions.
-- Pointer capture is off by default on this build; the virtual cursor follows the DeX cursor 1:1 in fullscreen.
+- Pointer capture is off by default on this build; the guest stretches to fill the view so the virtual cursor follows the DeX cursor 1:1 edge to edge.
 - Middle-click and horizontal scrolling are forwarded to Wine.
 
 ## Left drawer

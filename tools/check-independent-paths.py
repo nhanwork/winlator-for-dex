@@ -31,7 +31,7 @@ if not re.search(r"applicationId\s+'com\.winlator\.dex'", build):
     errors.append("applicationId is not com.winlator.dex")
 if "-DAPP_PACKAGE_NAME=${android.defaultConfig.applicationId}" not in build:
     errors.append("CMake APP_PACKAGE_NAME is not wired to applicationId")
-if "versionCode 7" not in build or 'versionName "0.1.4"' not in build:
+if "versionCode 8" not in build or 'versionName "0.1.4"' not in build:
     errors.append("release version metadata is stale")
 dex_utils = (ROOT / "app/app/src/main/java/com/winlator/core/DexUtils.java").read_text()
 if 'FORK_BUILD = "v0.1.4-independent"' not in dex_utils:
@@ -64,6 +64,9 @@ if manager.count("container.saveData();") < 1:
     errors.append("container config is not saved before pattern extraction")
 if "if (dexMode && !renderer.isFullscreen())" not in display:
     errors.append("DeX does not default to fullscreen stretch for 1:1 cursor mapping")
+xserver = (ROOT / "app/app/src/main/java/com/winlator/xserver/XServer.java").read_text()
+if xserver.count("renderer.xServerView.requestRender()") < 2:
+    errors.append("guest cursor does not repaint on every pointer move")
 layout = (ROOT / "app/app/src/main/res/layout/base_file_manager_fragment.xml").read_text()
 if "BTPaste" in layout:
     errors.append("paste floating action button still overlays the file manager")

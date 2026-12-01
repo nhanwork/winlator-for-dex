@@ -149,6 +149,8 @@ public class XServer {
         try (XLock lock = lock(Lockable.WINDOW_MANAGER, Lockable.INPUT_DEVICE)) {
             pointer.setPosition(x, y);
         }
+        // WHEN_DIRTY rendering: repaint immediately so the guest cursor tracks the DeX cursor.
+        if (renderer != null) renderer.xServerView.requestRender();
     }
 
     public void injectPointerMoveDelta(int dx, int dy) {
@@ -159,6 +161,7 @@ public class XServer {
             XInputExtension xInputExtension = getExtension(XInputExtension.class);
             if (xInputExtension != null) xInputExtension.sendRawMotion(dx, dy);
         }
+        if (renderer != null) renderer.xServerView.requestRender();
     }
 
     public void injectPointerButtonPress(Pointer.Button buttonCode) {
